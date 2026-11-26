@@ -1,0 +1,934 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Domain classes of XQuery and XPath Full Text 3.0, 24 November 2015.
+# This module does not import the spine IRI.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage# .
+# This module does not import https://hiltonroscoe.com/ns/gufo/citation# .
+# This module does not import XDM 3.1, XQuery 3.1, XPath 3.1, Functions and Operators 3.1,
+# XML 1.0, or BCP 47. The edition test is in the spine comment and in ontology/references.ttl.
+# Alignment that names a false owner axiom is ontology/alignment.ttl.
+# markup:alignsWith is not redeclared. No local classifies property.
+# A classifying class is a gufo:Type, uses gufo:categorizes, and its instances subclass the base.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath Full Text 3.0 language"@en ;
+    rdfs:comment "Full-text selections, match options, tokenization, and evaluation. Sequences, nodes, and numeric scores stay with the cited XDM 3.0 edition, which is not the modeled XDM 3.1 edition, so those classes are not declared here."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication, language, processor
+# ---------------------------------------------------------------------------
+
+xqft:FullTextRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XPath Full Text 3.0 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XQuery and XPath Full Text 3.0, dated 24 November 2015."@en ;
+    cov:clauseNumber "w3c-recommendation-24-november-2015" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A recommendation is a normative publication. It is not the language and not an evaluation."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XPath Full Text 3.0"@en ;
+    skos:definition "The formal language defined by the XQuery and XPath Full Text 3.0 recommendation of 24 November 2015. It extends XQuery 3.0 and XPath 3.0 of 08 April 2014 with full-text selections."@en ;
+    cov:clauseNumber "1-introduction" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Alignment names the owner axioms that forbid a subclass of the 21 March 2017 XPath 3.1 language, of a host of that language, or of the XQuery 3.1 language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "full-text processor"@en ;
+    skos:definition "A processor that tokenizes text and evaluates full-text selections for XQuery 3.0 or XPath 3.0."@en ;
+    cov:clauseNumber "2-1-processing-model" ;
+    cov:clauseNumber "5-conformance" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. Alignment names the owner axiom that forbids a subclass of an XPath 3.1 processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:PredeclaredPrefix a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "predeclared prefix"@en ;
+    skos:definition "A prefix binding the full-text recommendation takes from XQuery 3.0, or the fts prefix of the semantic-description namespace. The err prefix is not a normative binding."@en ;
+    cov:clauseNumber "1-3-a-word-about-namespaces" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is not a namespace node. Namespace nodes stay with the cited XDM 3.0 edition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Events
+# ---------------------------------------------------------------------------
+
+xqft:Tokenization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "tokenization"@en ;
+    skos:definition "An event in which a processor converts the string value of one item into tokens, sentences, and paragraphs."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    cov:clauseNumber "2-1-processing-model" ;
+    cov:clauseNumber "1-1-full-text-search-and-xml" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The token is not the event. Character boundaries follow Unicode Standard Annex #29, revision 11, 2006, which has no ontology in this closure."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextEvaluation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "full-text evaluation"@en ;
+    skos:definition "An event in which a processor evaluates one full-text selection and obtains the matches of that selection."@en ;
+    cov:clauseNumber "2-1-processing-model" ;
+    cov:clauseNumber "TokenInfoDef" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The result is an AllMatches value. Alignment names the owner axioms of xpath31:Evaluation and xquery31:QueryRun, both of which obtain one sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Scoring a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "scoring"@en ;
+    skos:definition "An event in which a processor assigns a relevance to the result of a full-text selection. The numeric score stays with the cited XDM 3.0 edition and is not a class in this ontology."@en ;
+    cov:clauseNumber "4-4-scoring" ;
+    cov:clauseNumber "5-2-14-scoring" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The score variable is not this event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Contains expression and selections
+# ---------------------------------------------------------------------------
+
+xqft:FullTextContainsExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "full-text contains expression"@en ;
+    skos:definition "A comparison of one search context with one full-text selection. The comparison holds when the selection matches the string value of that context."@en ;
+    cov:clauseNumber "noid_d3e686.doc-xquery30-ComparisonExpr" ;
+    cov:clauseNumber "4-3-ftcontainsexpr" ;
+    cov:clauseNumber "ERRXQST0079" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The comparison is not the evaluation event. Alignment names the owner axioms that forbid a subclass of xpath31:Expression and of xml1:Element."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "full-text selection"@en ;
+    skos:definition "A full-text condition evaluated against tokenized text. Its result is the set of matches, not a sequence."@en ;
+    cov:clauseNumber "doc-xquery30-FTSelection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The selection is not the contains expression and not the evaluation event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:PrimaryFullTextSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "primary full-text selection"@en ;
+    skos:definition "A full-text selection that is words, a cardinality, or an extension, before logical operators and positional filters are applied."@en ;
+    cov:clauseNumber "doc-xquery30-FTSelection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WordsSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:PrimaryFullTextSelection ;
+    rdfs:label "words selection"@en ;
+    skos:definition "A primary selection that matches query tokens or phrases under one any-all mode."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.2 Search Tokens and Phrases carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AnyAllMode a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xqft:WordsSelection ;
+    rdfs:label "any-all mode"@en ;
+    skos:definition "A type of words selection. Each instance is also a subclass of words selection. The closed set is any, all, any word, all words, and phrase."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Stereotype: gufo:Type. It categorizes words selection. No local classifies property."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AnyMode a owl:Class , gufo:AbstractIndividualType , xqft:AnyAllMode ;
+    rdfs:subClassOf xqft:WordsSelection ;
+    rdfs:label "any"@en ;
+    skos:definition "A words selection that matches when any query token matches."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AllMode a owl:Class , gufo:AbstractIndividualType , xqft:AnyAllMode ;
+    rdfs:subClassOf xqft:WordsSelection ;
+    rdfs:label "all"@en ;
+    skos:definition "A words selection that matches when every query token matches."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AnyWordMode a owl:Class , gufo:AbstractIndividualType , xqft:AnyAllMode ;
+    rdfs:subClassOf xqft:WordsSelection ;
+    rdfs:label "any word"@en ;
+    skos:definition "A words selection that matches when any word of a phrase matches."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AllWordsMode a owl:Class , gufo:AbstractIndividualType , xqft:AnyAllMode ;
+    rdfs:subClassOf xqft:WordsSelection ;
+    rdfs:label "all words"@en ;
+    skos:definition "A words selection that matches when every word of a phrase matches, in any order."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:PhraseMode a owl:Class , gufo:AbstractIndividualType , xqft:AnyAllMode ;
+    rdfs:subClassOf xqft:WordsSelection ;
+    rdfs:label "phrase mode"@en ;
+    skos:definition "A words selection that matches a phrase as a sequence of query tokens."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The phrase span is a different class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:CardinalitySelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:PrimaryFullTextSelection ;
+    rdfs:label "cardinality selection"@en ;
+    skos:definition "A primary selection that constrains how many times a nested selection matches, by at least, at most, exactly, or a range."@en ;
+    cov:clauseNumber "doc-xquery30-FTAnyallOption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.3 Cardinality Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:OrSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "or selection"@en ;
+    skos:definition "A selection that matches when either nested selection matches."@en ;
+    cov:clauseNumber "doc-xquery30-FTUnaryNot" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.5.1 Or-Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AndSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "and selection"@en ;
+    skos:definition "A selection that matches when both nested selections match."@en ;
+    cov:clauseNumber "dt-or-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.5.2 And-Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:MildNotSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "mild-not selection"@en ;
+    skos:definition "A selection that matches the first nested selection except where the second matches the same tokens."@en ;
+    cov:clauseNumber "dt-and-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.5.3 Mild-Not Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:NotSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "not selection"@en ;
+    skos:definition "A selection that matches where the nested selection does not match."@en ;
+    cov:clauseNumber "dt-mild-not-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.5.4 Not-Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:OrderedSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "ordered selection"@en ;
+    skos:definition "A positional filter that keeps matches whose tokens occur in order."@en ;
+    cov:clauseNumber "dt-ftposfilter" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.6.1 Ordered Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WindowSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "window selection"@en ;
+    skos:definition "A positional filter that keeps matches whose tokens lie inside one window of a given number of units."@en ;
+    cov:clauseNumber "dt-ordered-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.6.2 Window Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:DistanceSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "distance selection"@en ;
+    skos:definition "A positional filter that keeps matches whose tokens stand at a stated distance in words, sentences, or paragraphs."@en ;
+    cov:clauseNumber "dt-window-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.6.3 Distance Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ScopeSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "scope selection"@en ;
+    skos:definition "A positional filter that keeps matches whose tokens are in the same sentence or paragraph, or in different ones."@en ;
+    cov:clauseNumber "dt-distance-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.6.4 Scope Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:AnchoringSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "anchoring selection"@en ;
+    skos:definition "A positional filter that keeps matches anchored at the start, at the end, or over the entire content."@en ;
+    cov:clauseNumber "dt-scope-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.6.5 Anchoring Selection carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:IgnoreOption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:FullTextSelection ;
+    rdfs:label "ignore option"@en ;
+    skos:definition "A selection that ignores the nodes named by its operand while matching the nested selection."@en ;
+    cov:clauseNumber "dt-anchoring-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.7 Ignore Option carries this extractor id. The ignored node is not redeclared."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ExtensionSelection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:PrimaryFullTextSelection ;
+    rdfs:label "extension selection"@en ;
+    skos:definition "A primary selection whose meaning is given by an implementation under a pragma name."@en ;
+    cov:clauseNumber "IgnoredNodesDef" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.8 Extension Selections carries this extractor id. The pragma does not create a second language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Match options. The classifying type is MatchOptionGroup.
+# ---------------------------------------------------------------------------
+
+xqft:MatchOption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "match option"@en ;
+    skos:definition "A setting that changes how query tokens match search tokens, such as case, diacritics, stemming, or language."@en ;
+    cov:clauseNumber "dt-cardinality-selection" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The section titled 3.4 Match Options carries this extractor id. An option is not a selection."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:MatchOptionGroup a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xqft:MatchOption ;
+    rdfs:label "match option group"@en ;
+    skos:definition "A type of match option. Each instance is also a subclass of match option."@en ;
+    cov:clauseNumber "dt-cardinality-selection" ;
+    rdfs:comment "Stereotype: gufo:Type. It categorizes match option. No local classifies property."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:LanguageOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "language option"@en ;
+    skos:definition "A match option that names the language of the tokens being matched. Equivalent language identifiers name one language."@en ;
+    cov:clauseNumber "dt-match-option-order" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.1 Language Option carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WildcardOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "wildcard option"@en ;
+    skos:definition "A match option that turns wildcard interpretation of query tokens on or off."@en ;
+    cov:clauseNumber "dt-ftlanguageoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.2 Wildcard Option carries this extractor id."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xqft:withWildcards xqft:withoutWildcards )
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:withWildcards a xqft:WildcardOption ;
+    rdfs:label "with wildcards"@en .
+xqft:withoutWildcards a xqft:WildcardOption ;
+    rdfs:label "without wildcards"@en .
+[] a owl:AllDifferent ;
+    owl:members ( xqft:withWildcards xqft:withoutWildcards ) .
+
+xqft:ThesaurusOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "thesaurus option"@en ;
+    skos:definition "A match option that expands query tokens by a thesaurus relationship. The relationships named by ISO 2788, 2nd edition, 1986, are a citation, not a class of this ontology."@en ;
+    cov:clauseNumber "dt-ftwildcardoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.3 Thesaurus Option carries this extractor id. The relationship set is not a closed enumeration."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:StemOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "stem option"@en ;
+    skos:definition "A match option that turns stemming of tokens on or off."@en ;
+    cov:clauseNumber "dt-ftthesaurusoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.4 Stemming Option carries this extractor id."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xqft:withStemming xqft:withoutStemming )
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:withStemming a xqft:StemOption ;
+    rdfs:label "with stemming"@en .
+xqft:withoutStemming a xqft:StemOption ;
+    rdfs:label "without stemming"@en .
+[] a owl:AllDifferent ;
+    owl:members ( xqft:withStemming xqft:withoutStemming ) .
+
+xqft:CaseOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "case option"@en ;
+    skos:definition "A match option that chooses case sensitive, case insensitive, lowercase, or uppercase matching."@en ;
+    cov:clauseNumber "dt-ftstemoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.5 Case Option carries this extractor id."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xqft:caseSensitive xqft:caseInsensitive xqft:lowercase xqft:uppercase )
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:caseSensitive a xqft:CaseOption ;
+    rdfs:label "case sensitive"@en .
+xqft:caseInsensitive a xqft:CaseOption ;
+    rdfs:label "case insensitive"@en .
+xqft:lowercase a xqft:CaseOption ;
+    rdfs:label "lowercase"@en .
+xqft:uppercase a xqft:CaseOption ;
+    rdfs:label "uppercase"@en .
+[] a owl:AllDifferent ;
+    owl:members ( xqft:caseSensitive xqft:caseInsensitive xqft:lowercase xqft:uppercase ) .
+
+xqft:DiacriticsOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "diacritics option"@en ;
+    skos:definition "A match option that chooses diacritics sensitive or diacritics insensitive matching."@en ;
+    cov:clauseNumber "dt-ftcaseoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.6 Diacritics Option carries this extractor id."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( xqft:diacriticsSensitive xqft:diacriticsInsensitive )
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:diacriticsSensitive a xqft:DiacriticsOption ;
+    rdfs:label "diacritics sensitive"@en .
+xqft:diacriticsInsensitive a xqft:DiacriticsOption ;
+    rdfs:label "diacritics insensitive"@en .
+[] a owl:AllDifferent ;
+    owl:members ( xqft:diacriticsSensitive xqft:diacriticsInsensitive ) .
+
+xqft:StopWordOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "stop-word option"@en ;
+    skos:definition "A match option that names the stop words ignored during matching. The list of stop words is not a closed enumeration."@en ;
+    cov:clauseNumber "dt-ftdiacriticsoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.7 Stop Word Option carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ExtensionOption a owl:Class , gufo:AbstractIndividualType , xqft:MatchOptionGroup ;
+    rdfs:subClassOf xqft:MatchOption ;
+    rdfs:label "extension option"@en ;
+    skos:definition "A match option whose meaning is given by an implementation under a pragma name. It does not create a second language."@en ;
+    cov:clauseNumber "dt-ftstopwordoption" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted. The section titled 3.4.8 Extension Option carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Tokenization hierarchy
+# ---------------------------------------------------------------------------
+
+xqft:TokenizedSpan a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "tokenized span"@en ;
+    skos:definition "A span of tokenized text with an integer start position and an integer end position. The start is not after the end."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The base categorized by full-text unit."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xqft:startPosition ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xqft:endPosition ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextUnit a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes xqft:TokenizedSpan ;
+    rdfs:label "full-text unit"@en ;
+    skos:definition "A type of tokenized span. The instances are the token, the sentence, and the paragraph. Each instance is also a subclass of tokenized span."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    cov:clauseNumber "id-Negation-Restriction-2" ;
+    rdfs:comment "Stereotype: gufo:Type. It categorizes tokenized span. No local classifies property. A phrase is not an instance of this type."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextBigUnit a owl:Class , gufo:Type ;
+    rdfs:subClassOf xqft:FullTextUnit ;
+    gufo:categorizes xqft:TokenizedSpan ;
+    rdfs:label "full-text big unit"@en ;
+    skos:definition "A type of tokenized span used as a large unit. The instances are the sentence and the paragraph."@en ;
+    cov:clauseNumber "id-Negation-Restriction-2" ;
+    rdfs:comment "Stereotype: gufo:Type. It categorizes tokenized span. A token is not an instance of this type."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Token a owl:Class , gufo:AbstractIndividualType , xqft:FullTextUnit ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "token"@en ;
+    skos:definition "A tokenized span of one or more characters derived from the string value of one item. It sits in at most one sentence and at most one paragraph."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted: subclass of tokenized span, and instance of full-text unit."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xqft:tokenText ;
+        owl:someValuesFrom [
+            a rdfs:Datatype ;
+            owl:onDatatype xsd:string ;
+            owl:withRestrictions ( [ xsd:minLength "1"^^xsd:nonNegativeInteger ] )
+        ]
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Sentence a owl:Class , gufo:AbstractIndividualType , xqft:FullTextUnit , xqft:FullTextBigUnit ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "sentence"@en ;
+    skos:definition "A tokenized span that contains tokens and sits in at most one paragraph."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Paragraph a owl:Class , gufo:AbstractIndividualType , xqft:FullTextUnit , xqft:FullTextBigUnit ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "paragraph"@en ;
+    skos:definition "A tokenized span that contains sentences."@en ;
+    cov:clauseNumber "4-1-tokenization" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Both facets are asserted."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Phrase a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "phrase"@en ;
+    skos:definition "A tokenized span of successive tokens in a query or in a match. It is not a full-text unit."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not an instance of full-text unit."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:QueryToken a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:Token ;
+    rdfs:label "query token"@en ;
+    skos:definition "A token derived from the query string rather than from the searched item."@en ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A subclass of token, so it is a tokenized span. It is not itself asserted as a full-text unit."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Weights, score variables, static context, language identifiers
+# ---------------------------------------------------------------------------
+
+xqft:Weight a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "weight"@en ;
+    skos:definition "A magnitude applied to a selection or a score variable. Its absolute value is a decimal from 0.0 through 1000.0."@en ;
+    cov:clauseNumber "dt-ftprimary" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A weight is not a quality, because a quality would inhere in an endurant and a selection is abstract."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xqft:absoluteValue ;
+        owl:someValuesFrom [
+            a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions (
+                [ xsd:minInclusive "0.0"^^xsd:decimal ]
+                [ xsd:maxInclusive "1000.0"^^xsd:decimal ]
+            )
+        ]
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:DefaultWeight a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:Weight ;
+    rdfs:label "default weight"@en ;
+    skos:definition "The weight a scoring algorithm uses when a score variable states no explicit weight. That magnitude is 1.0."@en ;
+    cov:clauseNumber "doc-xquery30-LetBinding" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xqft:absoluteValue ;
+        owl:hasValue "1.0"^^xsd:decimal
+    ] ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WeightMagnitudeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "weight magnitude constraint"@en ;
+    skos:definition "The constraint that a weight has an absolute value between 0.0 and 1000.0 inclusive."@en ;
+    cov:clauseNumber "dt-ftprimary" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constraint is not the weight."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ScoreVariable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "score variable"@en ;
+    skos:definition "A variable bound to the relevance of a full-text contains expression. The variable is not the scoring event, and the numeric value is not a class in this ontology."@en ;
+    cov:clauseNumber "doc-xquery30-LetBinding" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:FullTextStaticContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "full-text static context"@en ;
+    skos:definition "The static information a processor uses while analyzing a full-text selection, including the default match options."@en ;
+    cov:clauseNumber "WeightDeclarationsDef" ;
+    cov:clauseNumber "prod-xpath30-CommentContents" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Alignment names the owner axiom of xquery31:XQueryStaticContext. The cited XPath static context is the 08 April 2014 edition, not the modeled 21 March 2017 edition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:LanguageIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "language identifier"@en ;
+    skos:definition "An identifier that names a language for a language option. Identifiers that the cited BCP 47 defines as equivalent name one language."@en ;
+    cov:clauseNumber "dt-match-option-order" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Alignment records the edition mismatch with the modeled language-tag ontology. This class is not a subclass of that language tag."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Match model
+# ---------------------------------------------------------------------------
+
+xqft:AllMatches a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "all matches"@en ;
+    skos:definition "The set of matches that a full-text selection can produce."@en ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value is not a sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:Match a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "match"@en ;
+    skos:definition "One result of a full-text selection, made of included and excluded token spans."@en ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A match is not the AllMatches value that contains it."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:StringInclude a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "string include"@en ;
+    skos:definition "A token span that a match includes."@en ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:StringExclude a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqft:TokenizedSpan ;
+    rdfs:label "string exclude"@en ;
+    skos:definition "A token span that a match excludes."@en ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Conformance and errors
+# ---------------------------------------------------------------------------
+
+xqft:MinimalConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "minimal conformance"@en ;
+    skos:definition "The constraint that a processor implements the language except the features the recommendation marks as optional, and that it states a claim of minimal conformance."@en ;
+    cov:clauseNumber "should" ;
+    cov:clauseNumber "5-conformance" ;
+    cov:clauseNumber "h-glossary-non-normative" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Minimal support is for XQuery 3.0 or XPath 3.0 of 08 April 2014, not for the 21 March 2017 editions."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:StaticFullTextError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "static full-text error"@en ;
+    skos:definition "A situation in which a static full-text constraint fails of a query. Unsupported optional operators and match options raise this situation."@en ;
+    cov:clauseNumber "d-error-conditions" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. One class per error code would not state the condition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:DynamicFullTextError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "dynamic full-text error"@en ;
+    skos:definition "A situation in which a dynamic full-text constraint fails of a query. A negative weight, when the implementation rejects one, raises this situation."@en ;
+    cov:clauseNumber "5-2-15-weights" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# Optional features. Each is an intrinsic mode of one processor.
+xqft:MildNotFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "mild-not feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements mild-not. Without it, a mild-not selection raises a static full-text error."@en ;
+    cov:clauseNumber "5-2-1-ftmildnot-operator" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The mode inheres in the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:UnaryNotFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "unary-not feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements unary not beyond the restrictions it enforces."@en ;
+    cov:clauseNumber "5-2-2-ftunarynot-operator" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:UnitFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "unit feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements a choice of full-text unit or big unit."@en ;
+    cov:clauseNumber "id-Negation-Restriction-2" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The section titled 5.2.3 FTUnit and FTBigUnit carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:OrderFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "order feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements ordered selection."@en ;
+    cov:clauseNumber "5-2-4-ftorder-operator" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ScopeFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "scope feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements scope selection."@en ;
+    cov:clauseNumber "id-Order-Operator-Restriction" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The section titled 5.2.5 FTScope Operator carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WindowFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "window feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements window selection."@en ;
+    cov:clauseNumber "5-2-6-ftwindow-operator" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:DistanceFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "distance feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements distance selection."@en ;
+    cov:clauseNumber "id-Window-Operator-Restriction" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The section titled 5.2.7 FTDistance Operator carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:TimesFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "times feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements cardinality selection."@en ;
+    cov:clauseNumber "id-Distance-Operator-Restriction" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The section titled 5.2.8 FTTimes Operator carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ContentFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "content feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements anchoring selection."@en ;
+    cov:clauseNumber "5-2-9-ftcontent-operator" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:CaseFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "case feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements the case choices."@en ;
+    cov:clauseNumber "5-2-10-ftcaseoption" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:StopWordFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "stop-word feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements the stop-word option."@en ;
+    cov:clauseNumber "5-2-11-ftstopwordoption" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:LanguageFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "language feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements the language option."@en ;
+    cov:clauseNumber "5-2-12-ftlanguageoption" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:IgnoreFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "ignore feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements the ignore option."@en ;
+    cov:clauseNumber "id-Single-Language-Restriction" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The section titled 5.2.13 FTIgnoreOption carries this extractor id."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:ScoringFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "scoring feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor implements scoring."@en ;
+    cov:clauseNumber "5-2-14-scoring" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The mode is not the scoring event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+xqft:WeightFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xqft:FullTextProcessor ] ;
+    rdfs:label "weight feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor accepts a weight. A negative weight, when rejected, raises a dynamic full-text error."@en ;
+    cov:clauseNumber "5-2-15-weights" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xqft#language> .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xqft:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a tokenization, a full-text evaluation, or a scoring event to the processor that carries it out."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xqft:Tokenization xqft:FullTextEvaluation xqft:Scoring ) ] ;
+    rdfs:range xqft:FullTextProcessor ;
+    cov:clauseNumber "2-1-processing-model" .
+
+xqft:evaluatesSelection a owl:ObjectProperty ;
+    rdfs:label "evaluates selection"@en ;
+    skos:definition "Relates a full-text evaluation to the selection it evaluates."@en ;
+    rdfs:domain xqft:FullTextEvaluation ;
+    rdfs:range xqft:FullTextSelection ;
+    cov:clauseNumber "2-1-processing-model" .
+
+xqft:hasLanguage a owl:ObjectProperty ;
+    rdfs:label "has language"@en ;
+    skos:definition "Relates a language option to the language identifier it names."@en ;
+    rdfs:domain xqft:LanguageOption ;
+    rdfs:range xqft:LanguageIdentifier ;
+    cov:clauseNumber "dt-match-option-order" .
+
+xqft:containedInSentence a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "contained in sentence"@en ;
+    skos:definition "Relates a token to the at most one sentence that contains it."@en ;
+    rdfs:domain xqft:Token ;
+    rdfs:range xqft:Sentence ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:containedInParagraph a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "contained in paragraph"@en ;
+    skos:definition "Relates a token to the at most one paragraph that contains it."@en ;
+    rdfs:domain xqft:Token ;
+    rdfs:range xqft:Paragraph ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:sentenceInParagraph a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "sentence in paragraph"@en ;
+    skos:definition "Relates a sentence to the at most one paragraph that contains it."@en ;
+    rdfs:domain xqft:Sentence ;
+    rdfs:range xqft:Paragraph ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:startPosition a owl:DatatypeProperty ;
+    rdfs:label "start position"@en ;
+    skos:definition "The integer position at which a tokenized span starts."@en ;
+    rdfs:domain xqft:TokenizedSpan ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:endPosition a owl:DatatypeProperty ;
+    rdfs:label "end position"@en ;
+    skos:definition "The integer position at which a tokenized span ends."@en ;
+    rdfs:domain xqft:TokenizedSpan ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:tokenText a owl:DatatypeProperty ;
+    rdfs:label "token text"@en ;
+    skos:definition "The characters of a token. There is at least one."@en ;
+    rdfs:domain xqft:Token ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4-1-tokenization" .
+
+xqft:absoluteValue a owl:DatatypeProperty ;
+    rdfs:label "absolute value"@en ;
+    skos:definition "The absolute magnitude of a weight, a decimal from 0.0 through 1000.0."@en ;
+    rdfs:domain xqft:Weight ;
+    rdfs:range xsd:decimal ;
+    cov:clauseNumber "dt-ftprimary" .
+
+# ---------------------------------------------------------------------------
+# Disjointness among classes of this ontology
+# ---------------------------------------------------------------------------
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqft:FullTextLanguage
+        xqft:FullTextProcessor
+        xqft:FullTextContainsExpression
+        xqft:FullTextSelection
+        xqft:Tokenization
+        xqft:FullTextEvaluation
+        xqft:Scoring
+        xqft:ScoreVariable
+        xqft:MatchOption
+        xqft:TokenizedSpan
+        xqft:Weight
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqft:WordsSelection
+        xqft:CardinalitySelection
+        xqft:OrSelection
+        xqft:AndSelection
+        xqft:MildNotSelection
+        xqft:NotSelection
+        xqft:OrderedSelection
+        xqft:WindowSelection
+        xqft:DistanceSelection
+        xqft:ScopeSelection
+        xqft:AnchoringSelection
+        xqft:IgnoreOption
+        xqft:ExtensionSelection
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqft:AnyMode
+        xqft:AllMode
+        xqft:AnyWordMode
+        xqft:AllWordsMode
+        xqft:PhraseMode
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqft:LanguageOption
+        xqft:WildcardOption
+        xqft:ThesaurusOption
+        xqft:StemOption
+        xqft:CaseOption
+        xqft:DiacriticsOption
+        xqft:StopWordOption
+        xqft:ExtensionOption
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xqft:Token xqft:Sentence xqft:Paragraph xqft:Phrase ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xqft:StringInclude xqft:StringExclude ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xqft:StaticFullTextError xqft:DynamicFullTextError ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xqft:MildNotFeature
+        xqft:UnaryNotFeature
+        xqft:UnitFeature
+        xqft:OrderFeature
+        xqft:ScopeFeature
+        xqft:WindowFeature
+        xqft:DistanceFeature
+        xqft:TimesFeature
+        xqft:ContentFeature
+        xqft:CaseFeature
+        xqft:StopWordFeature
+        xqft:LanguageFeature
+        xqft:IgnoreFeature
+        xqft:ScoringFeature
+        xqft:WeightFeature
+    ) .

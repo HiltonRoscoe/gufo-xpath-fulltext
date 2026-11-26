@@ -1,0 +1,1098 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#clauses> a owl:Ontology ;
+    dc:title "gUFO XPath Full Text 3.0 clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for XQuery and XPath Full Text 3.0, 24 November 2015. Numbers are the extractor section ids. Not part of the reasoned ontology."@en .
+
+xqft:Clause-xquery-and-xpath-full-text-3-0 a cov:Clause ;
+    cov:clauseNumber "xquery-and-xpath-full-text-3-0" ;
+    cov:clauseTitle "XQuery and XPath Full Text 3.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "XQuery and XPath Full Text 3.0"@en .
+
+xqft:Clause-w3c-recommendation-24-november-2015 a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "w3c-recommendation-24-november-2015" ;
+    cov:clauseTitle "W3C Recommendation 24 November 2015"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "W3C Recommendation 24 November 2015"@en .
+
+xqft:Clause-abstract a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "Abstract"@en .
+
+xqft:Clause-status-of-this-document a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "Status of this Document"@en .
+
+xqft:Clause-w3c_process_revision a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "w3c_process_revision" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "Table of Contents"@en .
+
+xqft:Clause-appendices a cov:Clause ;
+    cov:parentClause xqft:Clause-w3c_process_revision ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "Appendices"@en .
+
+xqft:Clause-1-introduction a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+xqft:Clause-1-1-full-text-search-and-xml a cov:Clause ;
+    cov:parentClause xqft:Clause-1-introduction ;
+    cov:clauseNumber "1-1-full-text-search-and-xml" ;
+    cov:clauseTitle "1.1 Full-Text Search and XML"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Full-Text Search and XML"@en .
+
+xqft:Clause-dt-implementation-dependent a cov:Clause ;
+    cov:parentClause xqft:Clause-1-introduction ;
+    cov:clauseNumber "dt-implementation-dependent" ;
+    cov:clauseTitle "1.2 Organization of this document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 Organization of this document"@en .
+
+xqft:Clause-1-3-a-word-about-namespaces a cov:Clause ;
+    cov:parentClause xqft:Clause-1-introduction ;
+    cov:clauseNumber "1-3-a-word-about-namespaces" ;
+    cov:clauseTitle "1.3 A word about namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.3 A word about namespaces"@en .
+
+xqft:Clause-2-full-text-extensions-to-xquery-and-xpath a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "2-full-text-extensions-to-xquery-and-xpath" ;
+    cov:clauseTitle "2 Full-Text Extensions to XQuery and XPath"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Full-Text Extensions to XQuery and XPath"@en .
+
+xqft:Clause-2-1-processing-model a cov:Clause ;
+    cov:parentClause xqft:Clause-2-full-text-extensions-to-xquery-and-xpath ;
+    cov:clauseNumber "2-1-processing-model" ;
+    cov:clauseTitle "2.1 Processing Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Processing Model"@en .
+
+xqft:Clause-dt-search-context a cov:Clause ;
+    cov:parentClause xqft:Clause-2-full-text-extensions-to-xquery-and-xpath ;
+    cov:clauseNumber "dt-search-context" ;
+    cov:clauseTitle "2.2 Full-Text Contains Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2.2 Full-Text Contains Expression"@en .
+
+xqft:Clause-noid_d3e686-doc-xquery30-ComparisonExpr a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-search-context ;
+    cov:clauseNumber "noid_d3e686.doc-xquery30-ComparisonExpr" ;
+    cov:clauseTitle "2.2.1 Description"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.1 Description"@en .
+
+xqft:Clause-doc-xquery30-FTContainsExpr a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-search-context ;
+    cov:clauseNumber "doc-xquery30-FTContainsExpr" ;
+    cov:clauseTitle "2.2.2 Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.2 Examples"@en .
+
+xqft:Clause-2-3-score-variables a cov:Clause ;
+    cov:parentClause xqft:Clause-2-full-text-extensions-to-xquery-and-xpath ;
+    cov:clauseNumber "2-3-score-variables" ;
+    cov:clauseTitle "2.3 Score Variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2.3 Score Variables"@en .
+
+xqft:Clause-doc-xquery30-LetBinding a cov:Clause ;
+    cov:parentClause xqft:Clause-2-3-score-variables ;
+    cov:clauseNumber "doc-xquery30-LetBinding" ;
+    cov:clauseTitle "2.3.1 Using Weights Within a Scored FTContainsExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3.1 Using Weights Within a Scored FTContainsExpr"@en .
+
+xqft:Clause-WeightDeclarationsDef a cov:Clause ;
+    cov:parentClause xqft:Clause-2-full-text-extensions-to-xquery-and-xpath ;
+    cov:clauseNumber "WeightDeclarationsDef" ;
+    cov:clauseTitle "2.4 Extensions to the Static Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Extensions to the Static Context"@en .
+
+xqft:Clause-doc-xquery30-FTOptionDecl a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "doc-xquery30-FTOptionDecl" ;
+    cov:clauseTitle "3 Full-Text Selections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Full-Text Selections"@en .
+
+xqft:Clause-doc-xquery30-FTSelection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "doc-xquery30-FTSelection" ;
+    cov:clauseTitle "3.1 Primary Full-Text Selections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3.1 Primary Full-Text Selections"@en .
+
+xqft:Clause-dt-ftprimary a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTSelection ;
+    cov:clauseNumber "dt-ftprimary" ;
+    cov:clauseTitle "3.1.1 Weights"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.1 Weights"@en .
+
+xqft:Clause-doc-xquery30-FTWeight a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    cov:clauseTitle "3.2 Search Tokens and Phrases"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Search Tokens and Phrases"@en .
+
+xqft:Clause-doc-xquery30-FTAnyallOption a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "doc-xquery30-FTAnyallOption" ;
+    cov:clauseTitle "3.3 Cardinality Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Cardinality Selection"@en .
+
+xqft:Clause-dt-cardinality-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "dt-cardinality-selection" ;
+    cov:clauseTitle "3.4 Match Options"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3.4 Match Options"@en .
+
+xqft:Clause-dt-match-option-order a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-match-option-order" ;
+    cov:clauseTitle "3.4.1 Language Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.1 Language Option"@en .
+
+xqft:Clause-dt-ftlanguageoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftlanguageoption" ;
+    cov:clauseTitle "3.4.2 Wildcard Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.2 Wildcard Option"@en .
+
+xqft:Clause-dt-ftwildcardoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftwildcardoption" ;
+    cov:clauseTitle "3.4.3 Thesaurus Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.3 Thesaurus Option"@en .
+
+xqft:Clause-dt-ftthesaurusoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftthesaurusoption" ;
+    cov:clauseTitle "3.4.4 Stemming Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.4 Stemming Option"@en .
+
+xqft:Clause-dt-ftstemoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftstemoption" ;
+    cov:clauseTitle "3.4.5 Case Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.5 Case Option"@en .
+
+xqft:Clause-dt-ftcaseoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftcaseoption" ;
+    cov:clauseTitle "3.4.6 Diacritics Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.6 Diacritics Option"@en .
+
+xqft:Clause-dt-ftdiacriticsoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftdiacriticsoption" ;
+    cov:clauseTitle "3.4.7 Stop Word Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.7 Stop Word Option"@en .
+
+xqft:Clause-dt-ftstopwordoption a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-cardinality-selection ;
+    cov:clauseNumber "dt-ftstopwordoption" ;
+    cov:clauseTitle "3.4.8 Extension Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4.8 Extension Option"@en .
+
+xqft:Clause-doc-xquery30-FTExtensionOption a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "doc-xquery30-FTExtensionOption" ;
+    cov:clauseTitle "3.5 Logical Full-Text Operators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3.5 Logical Full-Text Operators"@en .
+
+xqft:Clause-doc-xquery30-FTUnaryNot a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTExtensionOption ;
+    cov:clauseNumber "doc-xquery30-FTUnaryNot" ;
+    cov:clauseTitle "3.5.1 Or-Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.1 Or-Selection"@en .
+
+xqft:Clause-dt-or-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTExtensionOption ;
+    cov:clauseNumber "dt-or-selection" ;
+    cov:clauseTitle "3.5.2 And-Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.2 And-Selection"@en .
+
+xqft:Clause-dt-and-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTExtensionOption ;
+    cov:clauseNumber "dt-and-selection" ;
+    cov:clauseTitle "3.5.3 Mild-Not Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.3 Mild-Not Selection"@en .
+
+xqft:Clause-dt-mild-not-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTExtensionOption ;
+    cov:clauseNumber "dt-mild-not-selection" ;
+    cov:clauseTitle "3.5.4 Not-Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5.4 Not-Selection"@en .
+
+xqft:Clause-dt-unary-not-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "dt-unary-not-selection" ;
+    cov:clauseTitle "3.6 Positional Filters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3.6 Positional Filters"@en .
+
+xqft:Clause-dt-ftposfilter a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-unary-not-selection ;
+    cov:clauseNumber "dt-ftposfilter" ;
+    cov:clauseTitle "3.6.1 Ordered Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6.1 Ordered Selection"@en .
+
+xqft:Clause-dt-ordered-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-unary-not-selection ;
+    cov:clauseNumber "dt-ordered-selection" ;
+    cov:clauseTitle "3.6.2 Window Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6.2 Window Selection"@en .
+
+xqft:Clause-dt-window-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-unary-not-selection ;
+    cov:clauseNumber "dt-window-selection" ;
+    cov:clauseTitle "3.6.3 Distance Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6.3 Distance Selection"@en .
+
+xqft:Clause-dt-distance-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-unary-not-selection ;
+    cov:clauseNumber "dt-distance-selection" ;
+    cov:clauseTitle "3.6.4 Scope Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6.4 Scope Selection"@en .
+
+xqft:Clause-dt-scope-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-dt-unary-not-selection ;
+    cov:clauseNumber "dt-scope-selection" ;
+    cov:clauseTitle "3.6.5 Anchoring Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6.5 Anchoring Selection"@en .
+
+xqft:Clause-dt-anchoring-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "dt-anchoring-selection" ;
+    cov:clauseTitle "3.7 Ignore Option"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 Ignore Option"@en .
+
+xqft:Clause-IgnoredNodesDef a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-FTOptionDecl ;
+    cov:clauseNumber "IgnoredNodesDef" ;
+    cov:clauseTitle "3.8 Extension Selections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.8 Extension Selections"@en .
+
+xqft:Clause-doc-xquery30-PragmaContents a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "doc-xquery30-PragmaContents" ;
+    cov:clauseTitle "4 Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Semantics"@en .
+
+xqft:Clause-4-1-tokenization a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-PragmaContents ;
+    cov:clauseNumber "4-1-tokenization" ;
+    cov:clauseTitle "4.1 Tokenization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Tokenization"@en .
+
+xqft:Clause-TokenizationDef a cov:Clause ;
+    cov:parentClause xqft:Clause-4-1-tokenization ;
+    cov:clauseNumber "TokenizationDef" ;
+    cov:clauseTitle "4.1.1 Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1.1 Examples"@en .
+
+xqft:Clause-1005 a cov:Clause ;
+    cov:parentClause xqft:Clause-4-1-tokenization ;
+    cov:clauseNumber "1005" ;
+    cov:clauseTitle "4.1.2 Representations of Tokenized Text and Matching"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1.2 Representations of Tokenized Text and Matching"@en .
+
+xqft:Clause-TokenInfoDef a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-PragmaContents ;
+    cov:clauseNumber "TokenInfoDef" ;
+    cov:clauseTitle "4.2 Evaluation of FTSelections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2 Evaluation of FTSelections"@en .
+
+xqft:Clause-4-2-1-allmatches a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-1-allmatches" ;
+    cov:clauseTitle "4.2.1 AllMatches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2.1 AllMatches"@en .
+
+xqft:Clause-4-2-1-1-formal-model a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-1-allmatches ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    cov:clauseTitle "4.2.1.1 Formal Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1.1 Formal Model"@en .
+
+xqft:Clause-StringExcludeDef a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-1-allmatches ;
+    cov:clauseNumber "StringExcludeDef" ;
+    cov:clauseTitle "4.2.1.2 Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1.2 Examples"@en .
+
+xqft:Clause-4-2-1-3-xml-representation a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-1-allmatches ;
+    cov:clauseNumber "4-2-1-3-xml-representation" ;
+    cov:clauseTitle "4.2.1.3 XML representation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1.3 XML representation"@en .
+
+xqft:Clause-4-2-2-xml-representation a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-2-xml-representation" ;
+    cov:clauseTitle "4.2.2 XML Representation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.2 XML Representation"@en .
+
+xqft:Clause-4-2-3-the-evaluate-function a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-3-the-evaluate-function" ;
+    cov:clauseTitle "4.2.3 The  evaluate  function"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.3 The  evaluate  function"@en .
+
+xqft:Clause-4-2-4-ftwords a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-4-ftwords" ;
+    cov:clauseTitle "4.2.4 FTWords"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.4 FTWords"@en .
+
+xqft:Clause-4-2-5-match-options-semantics a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-5-match-options-semantics" ;
+    cov:clauseTitle "4.2.5 Match Options Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2.5 Match Options Semantics"@en .
+
+xqft:Clause-4-2-5-1-types a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-1-types" ;
+    cov:clauseTitle "4.2.5.1 Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.1 Types"@en .
+
+xqft:Clause-4-2-5-2-high-level-semantics a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-2-high-level-semantics" ;
+    cov:clauseTitle "4.2.5.2 High-Level Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.2 High-Level Semantics"@en .
+
+xqft:Clause-4-2-5-3-formal-semantics-functions a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-3-formal-semantics-functions" ;
+    cov:clauseTitle "4.2.5.3 Formal Semantics Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.3 Formal Semantics Functions"@en .
+
+xqft:Clause-4-2-5-4-ftcaseoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-4-ftcaseoption" ;
+    cov:clauseTitle "4.2.5.4 FTCaseOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.4 FTCaseOption"@en .
+
+xqft:Clause-4-2-5-5-ftdiacriticsoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-5-ftdiacriticsoption" ;
+    cov:clauseTitle "4.2.5.5 FTDiacriticsOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.5 FTDiacriticsOption"@en .
+
+xqft:Clause-4-2-5-6-ftstemoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-6-ftstemoption" ;
+    cov:clauseTitle "4.2.5.6 FTStemOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.6 FTStemOption"@en .
+
+xqft:Clause-4-2-5-7-ftthesaurusoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-7-ftthesaurusoption" ;
+    cov:clauseTitle "4.2.5.7 FTThesaurusOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.7 FTThesaurusOption"@en .
+
+xqft:Clause-4-2-5-8-ftstopwordoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-8-ftstopwordoption" ;
+    cov:clauseTitle "4.2.5.8 FTStopWordOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.8 FTStopWordOption"@en .
+
+xqft:Clause-4-2-5-9-ftlanguageoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-9-ftlanguageoption" ;
+    cov:clauseTitle "4.2.5.9 FTLanguageOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.9 FTLanguageOption"@en .
+
+xqft:Clause-4-2-5-10-ftwildcardoption a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-5-match-options-semantics ;
+    cov:clauseNumber "4-2-5-10-ftwildcardoption" ;
+    cov:clauseTitle "4.2.5.10 FTWildCardOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5.10 FTWildCardOption"@en .
+
+xqft:Clause-4-2-6-full-text-operators-semantics a cov:Clause ;
+    cov:parentClause xqft:Clause-TokenInfoDef ;
+    cov:clauseNumber "4-2-6-full-text-operators-semantics" ;
+    cov:clauseTitle "4.2.6 Full-Text Operators Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2.6 Full-Text Operators Semantics"@en .
+
+xqft:Clause-4-2-6-1-ftor a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-1-ftor" ;
+    cov:clauseTitle "4.2.6.1 FTOr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.1 FTOr"@en .
+
+xqft:Clause-4-2-6-2-ftand a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-2-ftand" ;
+    cov:clauseTitle "4.2.6.2 FTAnd"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.2 FTAnd"@en .
+
+xqft:Clause-4-2-6-3-ftunarynot a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-3-ftunarynot" ;
+    cov:clauseTitle "4.2.6.3 FTUnaryNot"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.3 FTUnaryNot"@en .
+
+xqft:Clause-4-2-6-4-ftmildnot a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-4-ftmildnot" ;
+    cov:clauseTitle "4.2.6.4 FTMildNot"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.4 FTMildNot"@en .
+
+xqft:Clause-4-2-6-5-ftorder a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-5-ftorder" ;
+    cov:clauseTitle "4.2.6.5 FTOrder"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.5 FTOrder"@en .
+
+xqft:Clause-4-2-6-6-ftscope a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-6-ftscope" ;
+    cov:clauseTitle "4.2.6.6 FTScope"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.6 FTScope"@en .
+
+xqft:Clause-4-2-6-7-ftcontent a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-7-ftcontent" ;
+    cov:clauseTitle "4.2.6.7 FTContent"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.7 FTContent"@en .
+
+xqft:Clause-4-2-6-8-ftwindow a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-8-ftwindow" ;
+    cov:clauseTitle "4.2.6.8 FTWindow"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.8 FTWindow"@en .
+
+xqft:Clause-4-2-6-9-ftdistance a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-9-ftdistance" ;
+    cov:clauseTitle "4.2.6.9 FTDistance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.9 FTDistance"@en .
+
+xqft:Clause-4-2-6-10-fttimes a cov:Clause ;
+    cov:parentClause xqft:Clause-4-2-6-full-text-operators-semantics ;
+    cov:clauseNumber "4-2-6-10-fttimes" ;
+    cov:clauseTitle "4.2.6.10 FTTimes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6.10 FTTimes"@en .
+
+xqft:Clause-4-3-ftcontainsexpr a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-PragmaContents ;
+    cov:clauseNumber "4-3-ftcontainsexpr" ;
+    cov:clauseTitle "4.3 FTContainsExpr"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 FTContainsExpr"@en .
+
+xqft:Clause-4-4-scoring a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-PragmaContents ;
+    cov:clauseNumber "4-4-scoring" ;
+    cov:clauseTitle "4.4 Scoring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4 Scoring"@en .
+
+xqft:Clause-4-5-example a cov:Clause ;
+    cov:parentClause xqft:Clause-doc-xquery30-PragmaContents ;
+    cov:clauseNumber "4-5-example" ;
+    cov:clauseTitle "4.5 Example"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5 Example"@en .
+
+xqft:Clause-5-conformance a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "5-conformance" ;
+    cov:clauseTitle "5 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5 Conformance"@en .
+
+xqft:Clause-should a cov:Clause ;
+    cov:parentClause xqft:Clause-5-conformance ;
+    cov:clauseNumber "should" ;
+    cov:clauseTitle "5.1 Minimal Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Minimal Conformance"@en .
+
+xqft:Clause-5-2-optional-features a cov:Clause ;
+    cov:parentClause xqft:Clause-5-conformance ;
+    cov:clauseNumber "5-2-optional-features" ;
+    cov:clauseTitle "5.2 Optional Features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "5.2 Optional Features"@en .
+
+xqft:Clause-5-2-1-ftmildnot-operator a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-1-ftmildnot-operator" ;
+    cov:clauseTitle "5.2.1 FTMildNot Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.1 FTMildNot Operator"@en .
+
+xqft:Clause-5-2-2-ftunarynot-operator a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-2-ftunarynot-operator" ;
+    cov:clauseTitle "5.2.2 FTUnaryNot Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.2 FTUnaryNot Operator"@en .
+
+xqft:Clause-id-Negation-Restriction-2 a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "id-Negation-Restriction-2" ;
+    cov:clauseTitle "5.2.3 FTUnit and FTBigUnit"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.3 FTUnit and FTBigUnit"@en .
+
+xqft:Clause-5-2-4-ftorder-operator a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-4-ftorder-operator" ;
+    cov:clauseTitle "5.2.4 FTOrder Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.4 FTOrder Operator"@en .
+
+xqft:Clause-id-Order-Operator-Restriction a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "id-Order-Operator-Restriction" ;
+    cov:clauseTitle "5.2.5 FTScope Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.5 FTScope Operator"@en .
+
+xqft:Clause-5-2-6-ftwindow-operator a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-6-ftwindow-operator" ;
+    cov:clauseTitle "5.2.6 FTWindow Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.6 FTWindow Operator"@en .
+
+xqft:Clause-id-Window-Operator-Restriction a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "id-Window-Operator-Restriction" ;
+    cov:clauseTitle "5.2.7 FTDistance Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.7 FTDistance Operator"@en .
+
+xqft:Clause-id-Distance-Operator-Restriction a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "id-Distance-Operator-Restriction" ;
+    cov:clauseTitle "5.2.8 FTTimes Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.8 FTTimes Operator"@en .
+
+xqft:Clause-5-2-9-ftcontent-operator a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-9-ftcontent-operator" ;
+    cov:clauseTitle "5.2.9 FTContent Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.9 FTContent Operator"@en .
+
+xqft:Clause-5-2-10-ftcaseoption a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-10-ftcaseoption" ;
+    cov:clauseTitle "5.2.10 FTCaseOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.10 FTCaseOption"@en .
+
+xqft:Clause-5-2-11-ftstopwordoption a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-11-ftstopwordoption" ;
+    cov:clauseTitle "5.2.11 FTStopWordOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.11 FTStopWordOption"@en .
+
+xqft:Clause-5-2-12-ftlanguageoption a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-12-ftlanguageoption" ;
+    cov:clauseTitle "5.2.12 FTLanguageOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.12 FTLanguageOption"@en .
+
+xqft:Clause-id-Single-Language-Restriction a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "id-Single-Language-Restriction" ;
+    cov:clauseTitle "5.2.13 FTIgnoreOption"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.13 FTIgnoreOption"@en .
+
+xqft:Clause-5-2-14-scoring a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-14-scoring" ;
+    cov:clauseTitle "5.2.14 Scoring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.14 Scoring"@en .
+
+xqft:Clause-5-2-15-weights a cov:Clause ;
+    cov:parentClause xqft:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-15-weights" ;
+    cov:clauseTitle "5.2.15 Weights"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.15 Weights"@en .
+
+xqft:Clause-a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions" ;
+    cov:clauseTitle "A EBNF for XQuery  3.0  Grammar with Full Text extensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "A EBNF for XQuery  3.0  Grammar with Full Text extensions"@en .
+
+xqft:Clause-prod-xquery30-EQName a cov:Clause ;
+    cov:parentClause xqft:Clause-a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions ;
+    cov:clauseNumber "prod-xquery30-EQName" ;
+    cov:clauseTitle "A.1 Terminal Symbols"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Terminal Symbols"@en .
+
+xqft:Clause-prod-xquery30-CommentContents a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "prod-xquery30-CommentContents" ;
+    cov:clauseTitle "B EBNF for XPath  3.0  Grammar with Full-Text extensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B EBNF for XPath  3.0  Grammar with Full-Text extensions"@en .
+
+xqft:Clause-prod-xpath30-EQName a cov:Clause ;
+    cov:parentClause xqft:Clause-prod-xquery30-CommentContents ;
+    cov:clauseNumber "prod-xpath30-EQName" ;
+    cov:clauseTitle "B.1 Terminal Symbols"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B.1 Terminal Symbols"@en .
+
+xqft:Clause-prod-xpath30-CommentContents a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "prod-xpath30-CommentContents" ;
+    cov:clauseTitle "C Static Context Components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "C Static Context Components"@en .
+
+xqft:Clause-d-error-conditions a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "d-error-conditions" ;
+    cov:clauseTitle "D Error Conditions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D Error Conditions"@en .
+
+xqft:Clause-ERRXQST0079 a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "ERRXQST0079" ;
+    cov:clauseTitle "E XML Syntax (XQueryX) for XQuery and XPath Full Text 3.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E XML Syntax (XQueryX) for XQuery and XPath Full Text 3.0"@en .
+
+xqft:Clause-e-1-xqueryx-representation-of-xquery-and-xpath-full-text-3-0 a cov:Clause ;
+    cov:parentClause xqft:Clause-ERRXQST0079 ;
+    cov:clauseNumber "e-1-xqueryx-representation-of-xquery-and-xpath-full-text-3-0" ;
+    cov:clauseTitle "E.1 XQueryX representation of XQuery and XPath Full Text 3.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E.1 XQueryX representation of XQuery and XPath Full Text 3.0"@en .
+
+xqft:Clause-e-2-xqueryx-stylesheet-for-xquery-and-xpath-full-text-3-0 a cov:Clause ;
+    cov:parentClause xqft:Clause-ERRXQST0079 ;
+    cov:clauseNumber "e-2-xqueryx-stylesheet-for-xquery-and-xpath-full-text-3-0" ;
+    cov:clauseTitle "E.2 XQueryX stylesheet for XQuery and XPath Full Text 3.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E.2 XQueryX stylesheet for XQuery and XPath Full Text 3.0"@en .
+
+xqft:Clause-e-3-xqueryx-for-xquery-and-xpath-full-text-3-0-example a cov:Clause ;
+    cov:parentClause xqft:Clause-ERRXQST0079 ;
+    cov:clauseNumber "e-3-xqueryx-for-xquery-and-xpath-full-text-3-0-example" ;
+    cov:clauseTitle "E.3 XQueryX for XQuery and XPath Full Text 3.0 example"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "E.3 XQueryX for XQuery and XPath Full Text 3.0 example"@en .
+
+xqft:Clause-e-3-1-example a cov:Clause ;
+    cov:parentClause xqft:Clause-e-3-xqueryx-for-xquery-and-xpath-full-text-3-0-example ;
+    cov:clauseNumber "e-3-1-example" ;
+    cov:clauseTitle "E.3.1 Example"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "E.3.1 Example"@en .
+
+xqft:Clause-e-3-1-1-xquery-solution-in-xquery-and-xpath-full-text-3-0-use-cases a cov:Clause ;
+    cov:parentClause xqft:Clause-e-3-1-example ;
+    cov:clauseNumber "e-3-1-1-xquery-solution-in-xquery-and-xpath-full-text-3-0-use-cases" ;
+    cov:clauseTitle "E.3.1.1 XQuery solution in XQuery and XPath Full Text  3.0  Use Cases:"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.1.1 XQuery solution in XQuery and XPath Full Text  3.0  Use Cases:"@en .
+
+xqft:Clause-e-3-1-2-a-solution-in-full-text-xqueryx a cov:Clause ;
+    cov:parentClause xqft:Clause-e-3-1-example ;
+    cov:clauseNumber "e-3-1-2-a-solution-in-full-text-xqueryx" ;
+    cov:clauseTitle "E.3.1.2 A Solution in Full Text XQueryX:"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.1.2 A Solution in Full Text XQueryX:"@en .
+
+xqft:Clause-e-3-1-3-transformation-of-full-text-xqueryx-solution-into-xquery-full-text a cov:Clause ;
+    cov:parentClause xqft:Clause-e-3-1-example ;
+    cov:clauseNumber "e-3-1-3-transformation-of-full-text-xqueryx-solution-into-xquery-full-text" ;
+    cov:clauseTitle "E.3.1.3 Transformation of Full Text XQueryX Solution into XQuery Full Text"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.1.3 Transformation of Full Text XQueryX Solution into XQuery Full Text"@en .
+
+xqft:Clause-f-references a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "f-references" ;
+    cov:clauseTitle "F References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "F References"@en .
+
+xqft:Clause-f-1-normative-references a cov:Clause ;
+    cov:parentClause xqft:Clause-f-references ;
+    cov:clauseNumber "f-1-normative-references" ;
+    cov:clauseTitle "F.1 Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Normative References"@en .
+
+xqft:Clause-RFC4647 a cov:Clause ;
+    cov:parentClause xqft:Clause-f-references ;
+    cov:clauseNumber "RFC4647" ;
+    cov:clauseTitle "F.2 Non-normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "F.2 Non-normative References"@en .
+
+xqft:Clause-UAX29 a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "UAX29" ;
+    cov:clauseTitle "G Acknowledgements (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "G Acknowledgements (Non-Normative)"@en .
+
+xqft:Clause-h-glossary-non-normative a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "h-glossary-non-normative" ;
+    cov:clauseTitle "H Glossary (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "H Glossary (Non-Normative)"@en .
+
+xqft:Clause-GLdt-window-selection a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "GLdt-window-selection" ;
+    cov:clauseTitle "I Checklist of Implementation-Defined Features (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "I Checklist of Implementation-Defined Features (Non-Normative)"@en .
+
+xqft:Clause-j-change-log-non-normative a cov:Clause ;
+    cov:parentClause xqft:Clause-xquery-and-xpath-full-text-3-0 ;
+    cov:clauseNumber "j-change-log-non-normative" ;
+    cov:clauseTitle "J Change Log (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "J Change Log (Non-Normative)"@en .
+

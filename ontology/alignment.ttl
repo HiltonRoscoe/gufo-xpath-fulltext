@@ -1,0 +1,55 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. markup:alignsWith is the markup property. It is not redeclared.
+# This module imports markup and no other ontology.
+# Where an owner axiom is false, that axiom is named in the rdfs:comment
+# on the alignment. No subclass is asserted. No ontology is imported.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath Full Text 3.0 alignment"@en ;
+    rdfs:comment "Alignment with the 21 March 2017 XPath, XQuery, and function-library editions, with XML 1.0 Fifth Edition, and with the RFC 5646 language-tag ontology. None of those editions is the bibliographic entry. No subclass is asserted."@en .
+
+xqft:FullTextLanguage markup:alignsWith xpath31:XPath31Language ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of this language: xpath31:XPath31Language, skos:definition, the formal language defined by the XPath 3.1 recommendation of 21 March 2017. The cited language is XPath 3.0 of 08 April 2014."@en .
+
+xqft:FullTextLanguage markup:alignsWith xpath31:HostLanguage ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of this language: xpath31:HostLanguage, skos:definition, a formal language that embeds XPath 3.1 and supplies the static context and the dynamic context. This language extends XPath 3.0 and XQuery 3.0 of 08 April 2014."@en .
+
+xqft:FullTextLanguage markup:alignsWith xquery31:XQuery31Language ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of this language: xquery31:XQuery31Language, skos:definition, the formal language defined by the XQuery 3.1 recommendation, which embeds XPath 3.1. The cited query language is XQuery 3.0 of 08 April 2014."@en .
+
+xqft:FullTextContainsExpression markup:alignsWith xpath31:Expression ;
+    rdfs:comment "Not a subclass. Not an import. Owner axiom that is false of a contains expression: xpath31:Expression, skos:definition, the sentence 'An XPath 3.1 expression.' A contains expression extends XPath 3.0 of 08 April 2014. The sentence 'Its value is one sequence' holds. Section 2.2.1 returns a Boolean, and section 2.1 returns that Boolean as the XDM value after AllMatches is converted."@en .
+
+xqft:FullTextContainsExpression markup:alignsWith xml1:Element ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of a contains expression: xml1:Element, skos:definition, a node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. The class also has exactly one xml1:hasElementType. A contains expression is abstract syntax. The host leaves the XML edition implementation-defined, which is not XML 1.0 Fifth Edition of 26 November 2008."@en .
+
+xqft:FullTextEvaluation markup:alignsWith xpath31:Evaluation ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of full-text evaluation: xpath31:Evaluation, skos:definition, a processor evaluates one expression against one dynamic context and obtains one sequence. Full-text evaluation obtains the AllMatches of one selection."@en .
+
+xqft:FullTextEvaluation markup:alignsWith xquery31:QueryRun ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of full-text evaluation: xquery31:QueryRun, skos:definition, a processor executes one query against one dynamic context and obtains one sequence. Full-text evaluation obtains the AllMatches of one selection."@en .
+
+xqft:FullTextProcessor markup:alignsWith xpath31:XPathProcessor ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of a full-text processor: xpath31:XPathProcessor, skos:definition, a processor that analyzes and evaluates XPath 3.1 expressions for a host language. A full-text processor tokenizes text and evaluates selections for XPath 3.0 or XQuery 3.0 of 08 April 2014."@en .
+
+xqft:FullTextProcessor markup:alignsWith xquery31:XQueryProcessor ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of a full-text processor: xquery31:XQueryProcessor, skos:definition, a processor that analyzes a query and runs it and that also analyzes and evaluates the XPath 3.1 expressions the query embeds. A full-text processor may serve XPath 3.0 alone and evaluates selections rather than only XPath 3.1 expressions."@en .
+
+xqft:FullTextStaticContext markup:alignsWith xquery31:XQueryStaticContext ;
+    rdfs:comment "Not a subclass. Owner axiom that is false of a full-text static context: xquery31:XQueryStaticContext, skos:definition, the static context of an XQuery module, with every component of an XPath 3.1 static context plus boundary space, construction, ordering, empty order, and copy-namespaces. An XPath-only full-text static context does not carry those constructor components. Its extra components are the default match options."@en .
+
+xqft:FullTextStaticContext markup:alignsWith xpath31:StaticContext ;
+    rdfs:comment "Not a subclass. Not an import. These owner axioms hold of a full-text static context: xpath31:StaticContext, skos:definition, 'The information available while an expression is analyzed, before it is evaluated,' and the disjointness axioms with xpath31:DynamicContext, xpath31:Focus, xpath31:CompatibilityMode, and xpath31:StaticBaseUri. The modeled edition is XPath 3.1, 21 March 2017. The cited static context is the XPath 3.0 context of 08 April 2014 plus full-text match options. That edition difference is why this alignment is not a subclass and not an import."@en .
+
+xqft:LanguageIdentifier markup:alignsWith bcp47:LanguageTag ;
+    rdfs:comment "Not a subclass. Not an import. Owner axiom that is false of a full-text language identifier: bcp47:LanguageTag is equivalent to the union of bcp47:Langtag, bcp47:PrivateUseTag, and bcp47:GrandfatheredTag. Section 3.4.1 leaves the valid identifier set implementation-defined, so that closed union is false of this class. The optional extlang slot on bcp47:Langtag is not a false axiom, and this class is not declared disjoint with bcp47:Langtag. The citation leads to RFC 4646. The modeled documents are RFC 5646 (September 2009) and RFC 4647 (September 2006)."@en .

@@ -1,0 +1,118 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. Where cit:citedEdition differs from cit:modeledEdition,
+# no audited file imports that ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath Full Text 3.0 citation records"@en ;
+    rdfs:comment "Bibliographic entries of XQuery and XPath Full Text 3.0, 24 November 2015. Catalog dependsOn pins are not imports, because the modeled editions differ."@en .
+
+xqft:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XQuery and XPath Full Text 3.0, 24 November 2015"@en ;
+    rdfs:comment "The pinned recommendation. No corrigendum is in force for this pin."@en .
+
+xqft:xdm30 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model (XDM) 3.0, 08 April 2014"@en ;
+    cit:citedEdition "XQuery and XPath Data Model (XDM) 3.0, 08 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "Catalog dependsOn gufo-xdm31 at 0347265648c9e1944aefffd180132b10e2f08540. The modeled edition is XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017. The strings differ. Not imported. This module does not declare a node, an item, a sequence, or an atomic value."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017" .
+
+xqft:xquery30 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 3.0: An XML Query Language, 08 April 2014"@en ;
+    cit:citedEdition "XQuery 3.0: An XML Query Language, 08 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xquery#> ;
+    rdfs:comment "Catalog dependsOn gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009. The modeled edition is XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. The strings differ. Not imported. Owner axiom that is false of xqft:FullTextStaticContext: xquery31:XQueryStaticContext, skos:definition, every XPath 3.1 static component plus boundary space, construction, ordering, empty order, and copy-namespaces. Owner axiom that is false of xqft:FullTextEvaluation: xquery31:QueryRun, skos:definition, executes one query and obtains one sequence. Owner axiom that is false of xqft:FullTextLanguage: xquery31:XQuery31Language, skos:definition, the XQuery 3.1 language, which embeds XPath 3.1."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#> cit:modeledEdition "XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017" .
+
+xqft:xpath30 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.0, 08 April 2014"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.0, 08 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    rdfs:comment "The modeled edition is XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017. The strings differ. Not imported. These owner axioms of xpath31:StaticContext hold of xqft:FullTextStaticContext: skos:definition, 'The information available while an expression is analyzed, before it is evaluated,' and the disjointness axioms with xpath31:DynamicContext, xpath31:Focus, xpath31:CompatibilityMode, and xpath31:StaticBaseUri. The cited static context is the XPath 3.0 context of 08 April 2014 plus full-text match options. That edition difference is why it is not a subclass and not an import. Owner axiom that is false of xqft:FullTextContainsExpression: xpath31:Expression, skos:definition, the sentence 'An XPath 3.1 expression.' A contains expression extends XPath 3.0 of 08 April 2014. The sentence 'Its value is one sequence' holds. Section 2.2.1 returns a Boolean, and section 2.1 returns that Boolean as the XDM value after AllMatches is converted. Owner axiom that is false of xqft:FullTextEvaluation: xpath31:Evaluation, skos:definition, obtains one sequence. Owner axiom that is false of xqft:FullTextLanguage: xpath31:XPath31Language, skos:definition, the language of 21 March 2017, and xpath31:HostLanguage, skos:definition, a language that embeds XPath 3.1. Owner axiom that is false of xqft:FullTextProcessor: xpath31:XPathProcessor, skos:definition, analyzes and evaluates XPath 3.1 expressions."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017" .
+
+xqft:functions30 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.0, 08 April 2014"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.0, 08 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath-functions#> ;
+    rdfs:comment "The modeled edition is XPath and XQuery Functions and Operators 3.1, W3C Recommendation 21 March 2017. The document, the edition, and the date differ. Not imported. The fts: description functions are not that library, and an implementation need not execute them."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath-functions#> cit:modeledEdition "XPath and XQuery Functions and Operators 3.1, W3C Recommendation 21 March 2017" .
+
+xqft:xml a markup:ReferencedPublication ;
+    rdfs:label "XML, edition implementation-defined"@en ;
+    cit:citedEdition "XML, edition implementation-defined by XQuery 3.0" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "XQuery 3.0 leaves the XML edition implementation-defined. That is not one document of one date. The modeled edition is XML 1.0 (Fifth Edition, 26 November 2008). Not imported. Owner axiom that is false of xqft:FullTextContainsExpression: xml1:Element, skos:definition, a node delimited by tags and classified by exactly one element type, with exactly one xml1:hasElementType."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+xqft:bcp47 a markup:ReferencedPublication ;
+    rdfs:label "BCP 47, leading to RFC 4646 and RFC 4647"@en ;
+    cit:citedEdition "BCP 47, which leads to RFC 4646 and RFC 4647 and replaces RFC 3066" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> ;
+    rdfs:comment "The modeled edition is RFC 5646 (September 2009) and RFC 4647 (September 2006). The citation leads to RFC 4646. The modeled documents are RFC 5646 (September 2009) and RFC 4647 (September 2006). Not imported. Not a subclass. Owner axiom that is false of xqft:LanguageIdentifier: bcp47:LanguageTag is equivalent to the union of bcp47:Langtag, bcp47:PrivateUseTag, and bcp47:GrandfatheredTag. Section 3.4.1 leaves the valid identifier set implementation-defined, so that closed union is false of a full-text language identifier. The optional extlang slot on bcp47:Langtag is not a false axiom."@en .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
+
+xqft:fullText10 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Full Text 1.0, 17 March 2011"@en ;
+    cit:citedEdition "XQuery and XPath Full Text 1.0, 17 March 2011" ;
+    rdfs:comment "Earlier edition, cited from the status section as the Recommendation of 17 March 2011. There is no modeledBy link. Not imported."@en .
+
+xqft:requirementsUseCases a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Full Text 3.0 Requirements and Use Cases, 12 March 2015"@en ;
+    cit:citedEdition "XQuery and XPath Full Text 3.0 Requirements and Use Cases, 12 March 2015" ;
+    rdfs:comment "Working draft of 12 March 2015. A citation of requirements and use cases, not the language. No modeledBy link."@en .
+
+xqft:xqueryx30 a markup:ReferencedPublication ;
+    rdfs:label "XQueryX 3.0, 08 April 2014"@en ;
+    cit:citedEdition "XQueryX 3.0, 08 April 2014" ;
+    rdfs:comment "The XML spelling of the language. No XQueryX ontology is imported. The contains expression aligns with xml1:Element and is not a subclass of it."@en .
+
+xqft:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, Key words for use in RFCs"@en ;
+    cit:citedEdition "RFC 2119, Key words for use in RFCs to Indicate Requirement Levels" ;
+    rdfs:comment "Citation of the requirement words. No modeledBy link."@en .
+
+xqft:iso2788 a markup:ReferencedPublication ;
+    rdfs:label "ISO 2788, 2nd edition, 1986"@en ;
+    cit:citedEdition "ISO 2788, Documentation Guidelines for the Establishment and Development of Monolingual Thesauri, 2nd edition, 1986" ;
+    rdfs:comment "Citation of thesaurus relationships. No modeledBy link. The thesaurus option is not a subclass of a thesaurus class."@en .
+
+xqft:sqlmm a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 13249-2, 2nd edition, 2003"@en ;
+    cit:citedEdition "ISO/IEC 13249-2, SQL Multimedia and Application Packages, Part 2: Full-Text, 2nd edition, 2003" ;
+    rdfs:comment "Non-normative citation. No modeledBy link."@en .
+
+xqft:uax29 a markup:ReferencedPublication ;
+    rdfs:label "Unicode Standard Annex #29, revision 11, 2006"@en ;
+    cit:citedEdition "Unicode Standard Annex #29 Text Boundaries, revision 11, 2006" ;
+    rdfs:comment "Citation of the text-boundary rules used when an implementation tokenizes by character properties. No modeledBy link. The boundary algorithm is not an OWL cardinality restriction."@en .
+
+xqft:rfc4646 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4646, Tags for Identifying Languages"@en ;
+    cit:citedEdition "RFC 4646, Tags for Identifying Languages" ;
+    rdfs:comment "The language-tag document that the BCP 47 citation leads to. No modeledBy link. The modeled language-tag ontology is RFC 5646."@en .
+
+xqft:rfc4647 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4647, Matching of Language Tags"@en ;
+    cit:citedEdition "RFC 4647, Matching of Language Tags" ;
+    rdfs:comment "Cited matching rules. No modeledBy link."@en .
+
+xqft:rfc3066 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3066, Tags for the Identification of Languages"@en ;
+    cit:citedEdition "RFC 3066, Tags for the Identification of Languages" ;
+    rdfs:comment "Replaced by the cited BCP 47. No modeledBy link."@en .

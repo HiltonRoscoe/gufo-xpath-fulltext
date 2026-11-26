@@ -1,0 +1,202 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xqft#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XPath Full Text 3.0 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. A contains expression is not an evaluation. A token is a full-text unit. Case is a match option. Alignment names the owner classes and does not subclass them."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xqft#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xqft#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-defines> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:sampleRecommendation markup:defines xqft:sampleLanguage .
+              xqft:sampleLanguage a xqft:FullTextLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-token-event> a cq:Question ;
+    cq:id "tokenization-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqft:sampleTokenization a gufo:Event , xqft:Tokenization }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-eval-event> a cq:Question ;
+    cq:id "evaluation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqft:sampleEvaluation a gufo:Event , xqft:FullTextEvaluation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-contains> a cq:Question ;
+    cq:id "contains-expression-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        ASK { xqft:sampleContains a xqft:FullTextContainsExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-unit> a cq:Question ;
+    cq:id "token-is-full-text-unit" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqft:Token rdfs:subClassOf xqft:TokenizedSpan ;
+                     a xqft:FullTextUnit .
+              xqft:FullTextUnit gufo:categorizes xqft:TokenizedSpan }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-case> a cq:Question ;
+    cq:id "case-option-is-match-option" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqft:CaseOption rdfs:subClassOf xqft:MatchOption ;
+                          a xqft:MatchOptionGroup .
+              xqft:MatchOptionGroup gufo:categorizes xqft:MatchOption }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-align-expression> a cq:Question ;
+    cq:id "contains-aligns-with-expression" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:FullTextContainsExpression markup:alignsWith xpath31:Expression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-align-element> a cq:Question ;
+    cq:id "contains-aligns-with-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:FullTextContainsExpression markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-align-eval> a cq:Question ;
+    cq:id "evaluation-aligns-with-xpath-evaluation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:FullTextEvaluation markup:alignsWith xpath31:Evaluation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-align-run> a cq:Question ;
+    cq:id "evaluation-aligns-with-query-run" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:FullTextEvaluation markup:alignsWith xquery31:QueryRun }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-align-langtag> a cq:Question ;
+    cq:id "language-identifier-aligns-with-language-tag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqft: <https://hiltonroscoe.com/ns/gufo/xqft#>
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqft:LanguageIdentifier markup:alignsWith bcp47:LanguageTag }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-disjoint-contains-eval> a cq:Question ;
+    cq:id "contains-disjoint-evaluation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqft:FullTextContainsExpression ;
+    cq:right xqft:FullTextEvaluation .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-disjoint-token-sentence> a cq:Question ;
+    cq:id "token-disjoint-sentence" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqft:Token ;
+    cq:right xqft:Sentence .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-disjoint-score> a cq:Question ;
+    cq:id "score-variable-disjoint-scoring" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqft:ScoreVariable ;
+    cq:right xqft:Scoring .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#cq-probe-token-sentence> a cq:Question ;
+    cq:id "token-and-sentence-inconsistent" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+        xqft:probeSpan a xqft:Token , xqft:Sentence ;
+            xqft:tokenText "cat" ;
+            xqft:startPosition 1 ;
+            xqft:endPosition 1 .
+    """ .

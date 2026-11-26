@@ -1,0 +1,99 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Position and containment constraints from section 4.1.
+# The leaf stays encoded by the token classes. These shapes check the inequalities.
+
+xqft:TokenPositionShape a sh:NodeShape ;
+    sh:targetClass xqft:Token ;
+    sh:property [
+        sh:path xqft:startPosition ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path xqft:endPosition ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A token end position is before its start position." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xqft" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xqft#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?start ?end
+            WHERE {
+                $this xqft:startPosition ?start ;
+                      xqft:endPosition ?end .
+                FILTER (?start > ?end)
+            }
+        """
+    ] .
+
+xqft:TokenContainmentShape a sh:NodeShape ;
+    sh:targetClass xqft:Token ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A token's paragraph differs from the paragraph of its sentence." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xqft" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xqft#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?sentenceParagraph ?tokenParagraph
+            WHERE {
+                $this xqft:containedInSentence ?sentence ;
+                      xqft:containedInParagraph ?tokenParagraph .
+                ?sentence xqft:sentenceInParagraph ?sentenceParagraph .
+                FILTER (?sentenceParagraph != ?tokenParagraph)
+            }
+        """
+    ] .
+
+xqft:SentenceOverlapShape a sh:NodeShape ;
+    sh:targetClass xqft:Sentence ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Two sentences overlap in position." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xqft" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xqft#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?other
+            WHERE {
+                $this xqft:startPosition ?s1 ;
+                      xqft:endPosition ?e1 .
+                ?other a xqft:Sentence ;
+                       xqft:startPosition ?s2 ;
+                       xqft:endPosition ?e2 .
+                FILTER ($this != ?other)
+                FILTER (?s1 <= ?e2 && ?s2 <= ?e1)
+            }
+        """
+    ] .
+
+xqft:ParagraphOverlapShape a sh:NodeShape ;
+    sh:targetClass xqft:Paragraph ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Two paragraphs overlap in position." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xqft" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xqft#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?other
+            WHERE {
+                $this xqft:startPosition ?s1 ;
+                      xqft:endPosition ?e1 .
+                ?other a xqft:Paragraph ;
+                       xqft:startPosition ?s2 ;
+                       xqft:endPosition ?e2 .
+                FILTER ($this != ?other)
+                FILTER (?s1 <= ?e2 && ?s2 <= ?e1)
+            }
+        """
+    ] .
