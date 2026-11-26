@@ -1,0 +1,80 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Clause map, before any domain axiom. The rows are also in docs/clause-map.md.
+# Pin: XQuery and XPath Full Text 3.0, W3C Recommendation 24 November 2015,
+# https://www.w3.org/TR/2015/REC-xpath-full-text-30-20151124/ .
+# Namespace https://hiltonroscoe.com/ns/gufo/xqft# . Prefix xqft.
+#
+# Imports of this spine, and no others:
+#   http://purl.org/nemo/gufo#
+#   https://hiltonroscoe.com/ns/gufo/markup#
+# markup:alignsWith stays declared in markup. This spine does not redeclare it.
+# This spine does not import https://hiltonroscoe.com/ns/gufo/coverage# .
+# This spine does not import https://hiltonroscoe.com/ns/gufo/citation# .
+# Citation records are ontology/references.ttl. Alignment is ontology/alignment.ttl.
+#
+# Catalog dependsOn, not owl:imports:
+#   gufo-xdm31 main 0347265648c9e1944aefffd180132b10e2f08540
+#     modeled edition "XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017"
+#   gufo-xquery31 main c99fe3e18f7c6c388a0f9e24cd2f240938327009
+#     modeled edition "XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017"
+# The bibliographic entries are the 3.0 recommendations of 08 April 2014.
+# The strings differ. Neither ontology is imported. Neither class is subclassed.
+#
+# XPath 3.1 modeled edition "XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017".
+# Cited edition "XML Path Language (XPath) 3.0, 08 April 2014". Not imported.
+# This owner axiom is false of xqft:FullTextContainsExpression:
+# xpath31:Expression, skos:definition "An XPath 3.1 expression. Its value is one sequence."
+# The comment on that class says the sequence may contain function items, maps, and arrays.
+# Full Text 3.0 extends XPath 3.0 and uses XDM 3.0. It is not that expression.
+#
+# Functions and Operators 3.1 modeled edition
+# "XPath and XQuery Functions and Operators 3.1, W3C Recommendation 21 March 2017".
+# Cited edition "XQuery and XPath Functions and Operators 3.0, 08 April 2014". Not imported.
+# The fts: description functions are not that library.
+#
+# BCP 47 modeled edition "RFC 5646 (September 2009) and RFC 4647 (September 2006)".
+# Cited edition "BCP 47, which leads to RFC 4646 and RFC 4647 and replaces RFC 3066".
+# Not imported. xqft:LanguageIdentifier is not a subclass of bcp47:Langtag.
+#
+# XML modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
+# The host leaves the XML edition implementation-defined. Not imported.
+# This owner axiom is false of xqft:FullTextContainsExpression:
+# xml1:Element, skos:definition "A node of the logical tree, delimited by a start-tag
+# and an end-tag or by an empty-element tag, and classified by exactly one element type."
+#
+# Full Text 1.0, 17 March 2011, is an earlier edition. Citation. Not imported.
+# The requirements and use-case note of 12 March 2015 is a citation, not this language.
+# No domain class is declared in this file.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath Full Text 3.0 spine"@en ;
+    rdfs:comment """
+        Spine of XQuery and XPath Full Text 3.0, W3C Recommendation 24 November 2015.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file. Classes are in ontology/language.ttl.
+        XDM 3.1 at 0347265648c9e1944aefffd180132b10e2f08540 models
+        XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017.
+        The cited edition is XQuery and XPath Data Model (XDM) 3.0, 08 April 2014.
+        XQuery 3.1 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models
+        XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+        The cited edition is XQuery 3.0: An XML Query Language, 08 April 2014.
+        Neither string matches. The spine does not import either ontology and does not subclass either language.
+        xqft:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+        This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+    """@en .
+
+xqft:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

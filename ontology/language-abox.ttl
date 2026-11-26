@@ -1,0 +1,58 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the competency questions.
+# The contains expression, the evaluation, the token, and the score variable are different individuals.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xqft#language> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath Full Text 3.0 examples"@en ;
+    rdfs:comment "One recommendation, one language, one processor, one tokenization, one token, one contains expression, and one evaluation."@en .
+
+xqft:sampleRecommendation a xqft:FullTextRecommendation ;
+    markup:defines xqft:sampleLanguage .
+
+xqft:sampleLanguage a xqft:FullTextLanguage .
+
+xqft:sampleProcessor a xqft:FullTextProcessor .
+
+xqft:sampleTokenization a xqft:Tokenization ;
+    xqft:performedBy xqft:sampleProcessor .
+
+xqft:sampleParagraph a xqft:Paragraph ;
+    xqft:startPosition 1 ;
+    xqft:endPosition 3 .
+
+xqft:sampleSentence a xqft:Sentence ;
+    xqft:startPosition 1 ;
+    xqft:endPosition 3 ;
+    xqft:sentenceInParagraph xqft:sampleParagraph .
+
+xqft:sampleToken a xqft:Token ;
+    xqft:tokenText "cat" ;
+    xqft:startPosition 1 ;
+    xqft:endPosition 3 ;
+    xqft:containedInSentence xqft:sampleSentence ;
+    xqft:containedInParagraph xqft:sampleParagraph .
+
+xqft:sampleWords a xqft:WordsSelection .
+
+xqft:sampleContains a xqft:FullTextContainsExpression .
+
+xqft:sampleEvaluation a xqft:FullTextEvaluation ;
+    xqft:performedBy xqft:sampleProcessor ;
+    xqft:evaluatesSelection xqft:sampleWords .
+
+xqft:sampleScore a xqft:ScoreVariable .
+
+xqft:sampleWeight a xqft:DefaultWeight ;
+    xqft:absoluteValue "1.0"^^xsd:decimal .
+
+xqft:sampleLanguageId a xqft:LanguageIdentifier .

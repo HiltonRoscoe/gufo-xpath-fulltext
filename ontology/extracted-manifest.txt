@@ -1,0 +1,173 @@
+FILE references/REC-xpath-full-text-30-20151124.html
+SECTIONS
+xquery-and-xpath-full-text-3-0		  XQuery and XPath Full Text 3.0
+w3c-recommendation-24-november-2015	xquery-and-xpath-full-text-3-0	  W3C Recommendation 24 November 2015
+abstract	xquery-and-xpath-full-text-3-0	  Abstract
+status-of-this-document	xquery-and-xpath-full-text-3-0	  Status of this Document
+w3c_process_revision	xquery-and-xpath-full-text-3-0	  Table of Contents
+appendices	w3c_process_revision	  Appendices
+1-introduction	xquery-and-xpath-full-text-3-0	  1 Introduction
+1-1-full-text-search-and-xml	1-introduction	  1.1 Full-Text Search and XML
+dt-implementation-dependent	1-introduction	  1.2 Organization of this document
+1-3-a-word-about-namespaces	1-introduction	  1.3 A word about namespaces
+2-full-text-extensions-to-xquery-and-xpath	xquery-and-xpath-full-text-3-0	  2 Full-Text Extensions to XQuery and XPath
+2-1-processing-model	2-full-text-extensions-to-xquery-and-xpath	  2.1 Processing Model
+dt-search-context	2-full-text-extensions-to-xquery-and-xpath	  2.2 Full-Text Contains Expression
+noid_d3e686.doc-xquery30-ComparisonExpr	dt-search-context	  2.2.1 Description
+doc-xquery30-FTContainsExpr	dt-search-context	  2.2.2 Examples
+2-3-score-variables	2-full-text-extensions-to-xquery-and-xpath	  2.3 Score Variables
+doc-xquery30-LetBinding	2-3-score-variables	  2.3.1 Using Weights Within a Scored FTContainsExpr
+WeightDeclarationsDef	2-full-text-extensions-to-xquery-and-xpath	  2.4 Extensions to the Static Context
+doc-xquery30-FTOptionDecl	xquery-and-xpath-full-text-3-0	  3 Full-Text Selections
+doc-xquery30-FTSelection	doc-xquery30-FTOptionDecl	  3.1 Primary Full-Text Selections
+dt-ftprimary	doc-xquery30-FTSelection	  3.1.1 Weights
+doc-xquery30-FTWeight	doc-xquery30-FTOptionDecl	  3.2 Search Tokens and Phrases
+doc-xquery30-FTAnyallOption	doc-xquery30-FTOptionDecl	  3.3 Cardinality Selection
+dt-cardinality-selection	doc-xquery30-FTOptionDecl	  3.4 Match Options
+dt-match-option-order	dt-cardinality-selection	  3.4.1 Language Option
+dt-ftlanguageoption	dt-cardinality-selection	  3.4.2 Wildcard Option
+dt-ftwildcardoption	dt-cardinality-selection	  3.4.3 Thesaurus Option
+dt-ftthesaurusoption	dt-cardinality-selection	  3.4.4 Stemming Option
+dt-ftstemoption	dt-cardinality-selection	  3.4.5 Case Option
+dt-ftcaseoption	dt-cardinality-selection	  3.4.6 Diacritics Option
+dt-ftdiacriticsoption	dt-cardinality-selection	  3.4.7 Stop Word Option
+dt-ftstopwordoption	dt-cardinality-selection	  3.4.8 Extension Option
+doc-xquery30-FTExtensionOption	doc-xquery30-FTOptionDecl	  3.5 Logical Full-Text Operators
+doc-xquery30-FTUnaryNot	doc-xquery30-FTExtensionOption	  3.5.1 Or-Selection
+dt-or-selection	doc-xquery30-FTExtensionOption	  3.5.2 And-Selection
+dt-and-selection	doc-xquery30-FTExtensionOption	  3.5.3 Mild-Not Selection
+dt-mild-not-selection	doc-xquery30-FTExtensionOption	  3.5.4 Not-Selection
+dt-unary-not-selection	doc-xquery30-FTOptionDecl	  3.6 Positional Filters
+dt-ftposfilter	dt-unary-not-selection	  3.6.1 Ordered Selection
+dt-ordered-selection	dt-unary-not-selection	  3.6.2 Window Selection
+dt-window-selection	dt-unary-not-selection	  3.6.3 Distance Selection
+dt-distance-selection	dt-unary-not-selection	  3.6.4 Scope Selection
+dt-scope-selection	dt-unary-not-selection	  3.6.5 Anchoring Selection
+dt-anchoring-selection	doc-xquery30-FTOptionDecl	  3.7 Ignore Option
+IgnoredNodesDef	doc-xquery30-FTOptionDecl	  3.8 Extension Selections
+doc-xquery30-PragmaContents	xquery-and-xpath-full-text-3-0	  4 Semantics
+4-1-tokenization	doc-xquery30-PragmaContents	  4.1 Tokenization
+TokenizationDef	4-1-tokenization	  4.1.1 Examples
+1005	4-1-tokenization	  4.1.2 Representations of Tokenized Text and Matching
+TokenInfoDef	doc-xquery30-PragmaContents	  4.2 Evaluation of FTSelections
+4-2-1-allmatches	TokenInfoDef	  4.2.1 AllMatches
+4-2-1-1-formal-model	4-2-1-allmatches	  4.2.1.1 Formal Model
+StringExcludeDef	4-2-1-allmatches	  4.2.1.2 Examples
+4-2-1-3-xml-representation	4-2-1-allmatches	  4.2.1.3 XML representation
+4-2-2-xml-representation	TokenInfoDef	  4.2.2 XML Representation
+4-2-3-the-evaluate-function	TokenInfoDef	  4.2.3 The  evaluate  function
+4-2-4-ftwords	TokenInfoDef	  4.2.4 FTWords
+4-2-5-match-options-semantics	TokenInfoDef	  4.2.5 Match Options Semantics
+4-2-5-1-types	4-2-5-match-options-semantics	  4.2.5.1 Types
+4-2-5-2-high-level-semantics	4-2-5-match-options-semantics	  4.2.5.2 High-Level Semantics
+4-2-5-3-formal-semantics-functions	4-2-5-match-options-semantics	  4.2.5.3 Formal Semantics Functions
+4-2-5-4-ftcaseoption	4-2-5-match-options-semantics	  4.2.5.4 FTCaseOption
+4-2-5-5-ftdiacriticsoption	4-2-5-match-options-semantics	  4.2.5.5 FTDiacriticsOption
+4-2-5-6-ftstemoption	4-2-5-match-options-semantics	  4.2.5.6 FTStemOption
+4-2-5-7-ftthesaurusoption	4-2-5-match-options-semantics	  4.2.5.7 FTThesaurusOption
+4-2-5-8-ftstopwordoption	4-2-5-match-options-semantics	  4.2.5.8 FTStopWordOption
+4-2-5-9-ftlanguageoption	4-2-5-match-options-semantics	  4.2.5.9 FTLanguageOption
+4-2-5-10-ftwildcardoption	4-2-5-match-options-semantics	  4.2.5.10 FTWildCardOption
+4-2-6-full-text-operators-semantics	TokenInfoDef	  4.2.6 Full-Text Operators Semantics
+4-2-6-1-ftor	4-2-6-full-text-operators-semantics	  4.2.6.1 FTOr
+4-2-6-2-ftand	4-2-6-full-text-operators-semantics	  4.2.6.2 FTAnd
+4-2-6-3-ftunarynot	4-2-6-full-text-operators-semantics	  4.2.6.3 FTUnaryNot
+4-2-6-4-ftmildnot	4-2-6-full-text-operators-semantics	  4.2.6.4 FTMildNot
+4-2-6-5-ftorder	4-2-6-full-text-operators-semantics	  4.2.6.5 FTOrder
+4-2-6-6-ftscope	4-2-6-full-text-operators-semantics	  4.2.6.6 FTScope
+4-2-6-7-ftcontent	4-2-6-full-text-operators-semantics	  4.2.6.7 FTContent
+4-2-6-8-ftwindow	4-2-6-full-text-operators-semantics	  4.2.6.8 FTWindow
+4-2-6-9-ftdistance	4-2-6-full-text-operators-semantics	  4.2.6.9 FTDistance
+4-2-6-10-fttimes	4-2-6-full-text-operators-semantics	  4.2.6.10 FTTimes
+4-3-ftcontainsexpr	doc-xquery30-PragmaContents	  4.3 FTContainsExpr
+4-4-scoring	doc-xquery30-PragmaContents	  4.4 Scoring
+4-5-example	doc-xquery30-PragmaContents	  4.5 Example
+5-conformance	xquery-and-xpath-full-text-3-0	  5 Conformance
+should	5-conformance	  5.1 Minimal Conformance
+5-2-optional-features	5-conformance	  5.2 Optional Features
+5-2-1-ftmildnot-operator	5-2-optional-features	  5.2.1 FTMildNot Operator
+5-2-2-ftunarynot-operator	5-2-optional-features	  5.2.2 FTUnaryNot Operator
+id-Negation-Restriction-2	5-2-optional-features	  5.2.3 FTUnit and FTBigUnit
+5-2-4-ftorder-operator	5-2-optional-features	  5.2.4 FTOrder Operator
+id-Order-Operator-Restriction	5-2-optional-features	  5.2.5 FTScope Operator
+5-2-6-ftwindow-operator	5-2-optional-features	  5.2.6 FTWindow Operator
+id-Window-Operator-Restriction	5-2-optional-features	  5.2.7 FTDistance Operator
+id-Distance-Operator-Restriction	5-2-optional-features	  5.2.8 FTTimes Operator
+5-2-9-ftcontent-operator	5-2-optional-features	  5.2.9 FTContent Operator
+5-2-10-ftcaseoption	5-2-optional-features	  5.2.10 FTCaseOption
+5-2-11-ftstopwordoption	5-2-optional-features	  5.2.11 FTStopWordOption
+5-2-12-ftlanguageoption	5-2-optional-features	  5.2.12 FTLanguageOption
+id-Single-Language-Restriction	5-2-optional-features	  5.2.13 FTIgnoreOption
+5-2-14-scoring	5-2-optional-features	  5.2.14 Scoring
+5-2-15-weights	5-2-optional-features	  5.2.15 Weights
+a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions	xquery-and-xpath-full-text-3-0	  A EBNF for XQuery  3.0  Grammar with Full Text extensions
+prod-xquery30-EQName	a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions	  A.1 Terminal Symbols
+prod-xquery30-CommentContents	xquery-and-xpath-full-text-3-0	  B EBNF for XPath  3.0  Grammar with Full-Text extensions
+prod-xpath30-EQName	prod-xquery30-CommentContents	  B.1 Terminal Symbols
+prod-xpath30-CommentContents	xquery-and-xpath-full-text-3-0	  C Static Context Components
+d-error-conditions	xquery-and-xpath-full-text-3-0	  D Error Conditions
+ERRXQST0079	xquery-and-xpath-full-text-3-0	  E XML Syntax (XQueryX) for XQuery and XPath Full Text 3.0
+e-1-xqueryx-representation-of-xquery-and-xpath-full-text-3-0	ERRXQST0079	  E.1 XQueryX representation of XQuery and XPath Full Text 3.0
+e-2-xqueryx-stylesheet-for-xquery-and-xpath-full-text-3-0	ERRXQST0079	  E.2 XQueryX stylesheet for XQuery and XPath Full Text 3.0
+e-3-xqueryx-for-xquery-and-xpath-full-text-3-0-example	ERRXQST0079	  E.3 XQueryX for XQuery and XPath Full Text 3.0 example
+e-3-1-example	e-3-xqueryx-for-xquery-and-xpath-full-text-3-0-example	  E.3.1 Example
+e-3-1-1-xquery-solution-in-xquery-and-xpath-full-text-3-0-use-cases	e-3-1-example	  E.3.1.1 XQuery solution in XQuery and XPath Full Text  3.0  Use Cases:
+e-3-1-2-a-solution-in-full-text-xqueryx	e-3-1-example	  E.3.1.2 A Solution in Full Text XQueryX:
+e-3-1-3-transformation-of-full-text-xqueryx-solution-into-xquery-full-text	e-3-1-example	  E.3.1.3 Transformation of Full Text XQueryX Solution into XQuery Full Text
+f-references	xquery-and-xpath-full-text-3-0	  F References
+f-1-normative-references	f-references	  F.1 Normative References
+RFC4647	f-references	  F.2 Non-normative References
+UAX29	xquery-and-xpath-full-text-3-0	  G Acknowledgements (Non-Normative)
+h-glossary-non-normative	xquery-and-xpath-full-text-3-0	  H Glossary (Non-Normative)
+GLdt-window-selection	xquery-and-xpath-full-text-3-0	  I Checklist of Implementation-Defined Features (Non-Normative)
+j-change-log-non-normative	xquery-and-xpath-full-text-3-0	  J Change Log (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-1-full-text-search-and-xml	SHOULD	Tokenization, including the definition of the term "tokens", SHOULD be implementation-defined .
+1-1-full-text-search-and-xml	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interpret the results of tokenization.
+noid_d3e686.doc-xquery30-ComparisonExpr	SHOULD	An XQuery and XPath Full Text 3.0 processor SHOULD try to use the information available in xml:lang for processing of collations, as well as the various match options defined in Section 3.4 Match Options .
+doc-xquery30-LetBinding	MUST	However, scoring algorithms MUST conform to the constraint that when no explicit weight is specified, the default weight is 1.0.
+dt-ftprimary	MUST	The weight MUST have an absolute value between 0.0 and 1000.0 inclusive.
+dt-match-option-order	MAY	The "language" option MAY influence the behavior of other match options in an implementation-defined way.
+dt-match-option-order	MAY	An implementation MAY choose to use private extensions introduced by a singleton 'x' for additional language identifiers, or other singletons for registered extensions as described in sec.
+dt-match-option-order	MUST	An implementation MUST treat language identifiers that [BCP 47] defines as equivalent as identifying the same language.
+dt-ftwildcardoption	SHOULD	The set of relationships supported by an implementation is implementation-defined , but implementations SHOULD support the relationships defined in [ISO 2788] .
+dt-ftwildcardoption	MAY	Note: For historical reasons, an implementation MAY allow an FTLiteralRange to have subexpressions more general than IntegerLiterals, and MAY even allow its subexpressions to be dynamically evaluated.
+dt-anchoring-selection	MAY	Note: Nodes MAY be ignored during indexing and during query processing.
+4-1-tokenization	SHOULD	Each token is assigned a starting and ending position.] Tokenization, including the definition of the term "token", SHOULD be implementation-defined .
+4-1-tokenization	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interprete the results of tokenization.
+4-1-tokenization	MUST	Tokenization MUST conform to these constraints: Each token MUST consist of one or more characters.
+4-1-tokenization	MUST	Tokenization of an item MUST include only tokens derived from the string value of that item.
+4-1-tokenization	SHOULD	The tokenizer SHOULD , when tokenizing two equal items, identify the same tokens in each.
+4-1-tokenization	MUST	The starting and ending position of a token MUST be integers, and the starting position MUST be less than or equal to the ending position.
+4-1-tokenization	MUST	The tokenizer MUST preserve the containment hierarchy (paragraphs contain sentences contain tokens) by adhering to the following constraints: Each token is contained in at most one sentence and at most one paragraph.
+5-conformance	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MAY means that an item is truly optional.] [ Definition : SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.] An XQuery and XPath Full Text 3.0 processor that claims to conform to this specification MUST include a claim of Minimal Conformance as defined in 5.1 Minimal Conformance .
+5-conformance	MAY	In addition to a claim of Minimal Conformance, it MAY claim conformance to one or more optional features defined in 5.2 Optional Features
+should	MUST	Minimal Conformance to this specification MUST include all of the following items: Minimal support for XQuery 3.0 [XQuery 3.0: An XML Query Language] or XPath 3.0 [XML Path Language (XPath) 3.0] .
+should	MAY	The optional features of XQuery 3.0 [XQuery 3.0: An XML Query Language] or XPath 3.0 [XML Path Language (XPath) 3.0] MAY be supported.
+should	MUST	If an implementation does not provide a given optional operator or match option, it MUST implement any requirements specified in 5.2 Optional Features for implementations that do not provide that operator or match option.
+5-2-1-ftmildnot-operator	MUST	If it does not support FTMildNot and encounters one in a full-text query, then it MUST raise an error [ err:FTST0001 ].
+5-2-2-ftunarynot-operator	MUST	If the implementation does enforce one or both of these restrictions on FTUnaryNot and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0002 ].
+id-Negation-Restriction-2	MUST	If an implementation does not support one or more choices of FTUnit or FTBigUnit and encounters an unsupported FTUnit or FTBigUnit in a full-text query, then it MUST raise an error [ err:FTST0003 ].
+5-2-4-ftorder-operator	MUST	FTOrder may only appear directly succeeding an FTWindow or an FTDistance operator.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0010 ].
+id-Order-Operator-Restriction	MUST	If it does not support FTScope and encounters one in a full-text query, then it MUST raise an error [ err:FTST0004 ].
+5-2-6-ftwindow-operator	MUST	FTWindow can only be applied to an FTOr that is either a single FTWords or a combination of FTWords involving only the operators ftand and ftor.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0011 ].
+id-Window-Operator-Restriction	MUST	FTDistance can only be applied to an FTOr that is either a single FTWords or a combination of FTWords involving only the operators ftand and ftor.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0011 ].
+id-Distance-Operator-Restriction	MUST	If it does not support FTTimes and encounters one in a full-text query, then it MUST raise an error [ err:FTST0005 ].
+5-2-9-ftcontent-operator	MUST	If it does not support FTContent and encounters one in a full-text query, then it MUST raise an error [ err:FTST0012 ].
+5-2-10-ftcaseoption	MUST	If it does not support these choices for the FTCaseOption and encounters an unsupported choice in a full-text query, then it MUST raise an error [ err:FTST0015 ].
+5-2-11-ftstopwordoption	MUST	If it does not support FTStopWordOption and encounters one in a full-text query, then it MUST raise an error [ err:FTST0006 ].
+5-2-11-ftstopwordoption	MUST	If it supports FTStopWordOption in the prolog, but not in the body of a query, and encounters one in the body of a query it MUST raise an error [ err:FTST0006 ].
+5-2-11-ftstopwordoption	MUST	If it does not support the StringLiteral alternative of FTStopWords and encounters such an alternative in a full-text query, then it MUST raise an error [ err:FTST0006 ].
+5-2-12-ftlanguageoption	MUST	If a full-text query contains more than one FTLanguageOption in its body and the prolog, then the languages specified must be the same.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0013 ].
+id-Single-Language-Restriction	MUST	If the operand of FTIgnoreOption violates the implementation-defined restriction on that operand, it MUST raise an error [ err:FTST0007 ].
+5-2-14-scoring	MUST	If the implementation does enforce such restrictions and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0014 ].
+5-2-15-weights	MUST	If an implementation does enforce this restriction and encounters a full-text query that uses a negative weight, it MUST raise an error [ err:FTDY0016 ].
+ERRXQST0079	MAY	[XQuery and XPath Full Text 3.0 Requirements and Use Cases] , section 5.4, XML Syntax, states "XQuery and XPath Full Text MAY have more than one syntax binding.
+ERRXQST0079	MUST	One query language syntax MUST be expressed in XML in a way that reflects the underlying structure of the query.
+h-glossary-non-normative	MAY	may MAY means that an item is truly optional.
+h-glossary-non-normative	MUST	must MUST means that the item is an absolute requirement of the specification.
+h-glossary-non-normative	SHOULD	should SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+GLdt-window-selection	SHOULD	Tokenization, including the definition of the term "tokens", SHOULD be implementation-defined .
+GLdt-window-selection	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interpret the results of tokenization.
+GLdt-window-selection	MAY	It MAY influence the behavior of other match options in an implementation-defined way.

@@ -1,0 +1,642 @@
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqft#coverage> a owl:Ontology ;
+    dc:title "gUFO XPath Full Text 3.0 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xqft:Coverage-w3c-recommendation-24-november-2015 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-24-november-2015" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextRecommendation ;
+    rdfs:label "W3C Recommendation 24 November 2015 coverage"@en .
+
+xqft:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section identifies the publication or its status. The recommendation is xqft:FullTextRecommendation. The earlier edition of 17 March 2011 is a citation, not an import." ;
+    rdfs:label "Abstract coverage"@en .
+
+xqft:Coverage-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section identifies the publication or its status. The recommendation is xqft:FullTextRecommendation. The earlier edition of 17 March 2011 is a citation, not an import." ;
+    rdfs:label "Status of this Document coverage"@en .
+
+xqft:Coverage-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section identifies the publication or its status. The recommendation is xqft:FullTextRecommendation. The earlier edition of 17 March 2011 is a citation, not an import." ;
+    rdfs:label "Appendices coverage"@en .
+
+xqft:Coverage-1-1-full-text-search-and-xml a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-full-text-search-and-xml" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:Tokenization ;
+    rdfs:label "1.1 Full-Text Search and XML coverage"@en .
+
+xqft:Coverage-dt-implementation-dependent a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-implementation-dependent" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a map of the document. It states no construct." ;
+    rdfs:label "1.2 Organization of this document coverage"@en .
+
+xqft:Coverage-1-3-a-word-about-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-a-word-about-namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:PredeclaredPrefix ;
+    rdfs:label "1.3 A word about namespaces coverage"@en .
+
+xqft:Coverage-2-1-processing-model a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-processing-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextProcessor ;
+    cov:addressedBy xqft:Tokenization ;
+    cov:addressedBy xqft:FullTextEvaluation ;
+    rdfs:label "2.1 Processing Model coverage"@en .
+
+xqft:Coverage-noid_d3e686-doc-xquery30-ComparisonExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d3e686.doc-xquery30-ComparisonExpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextContainsExpression ;
+    rdfs:label "2.2.1 Description coverage"@en .
+
+xqft:Coverage-doc-xquery30-FTContainsExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery30-FTContainsExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "2.2.2 Examples coverage"@en .
+
+xqft:Coverage-doc-xquery30-LetBinding a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery30-LetBinding" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:DefaultWeight ;
+    cov:addressedBy xqft:ScoreVariable ;
+    rdfs:label "2.3.1 Using Weights Within a Scored FTContainsExpr coverage"@en .
+
+xqft:Coverage-WeightDeclarationsDef a cov:ClauseCoverage ;
+    cov:clauseNumber "WeightDeclarationsDef" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextStaticContext ;
+    rdfs:label "2.4 Extensions to the Static Context coverage"@en .
+
+xqft:Coverage-dt-ftprimary a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftprimary" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:Weight ;
+    cov:addressedBy xqft:WeightMagnitudeConstraint ;
+    rdfs:label "3.1.1 Weights coverage"@en .
+
+xqft:Coverage-doc-xquery30-FTWeight a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery30-FTWeight" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:WordsSelection ;
+    cov:addressedBy xqft:AnyAllMode ;
+    cov:addressedBy xqft:AnyMode ;
+    cov:addressedBy xqft:AllMode ;
+    cov:addressedBy xqft:AnyWordMode ;
+    cov:addressedBy xqft:AllWordsMode ;
+    cov:addressedBy xqft:PhraseMode ;
+    cov:addressedBy xqft:Phrase ;
+    cov:addressedBy xqft:QueryToken ;
+    rdfs:label "3.2 Search Tokens and Phrases coverage"@en .
+
+xqft:Coverage-doc-xquery30-FTAnyallOption a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery30-FTAnyallOption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:CardinalitySelection ;
+    rdfs:label "3.3 Cardinality Selection coverage"@en .
+
+xqft:Coverage-dt-match-option-order a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-match-option-order" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:LanguageOption ;
+    cov:addressedBy xqft:LanguageIdentifier ;
+    rdfs:label "3.4.1 Language Option coverage"@en .
+
+xqft:Coverage-dt-ftlanguageoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftlanguageoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:WildcardOption ;
+    rdfs:label "3.4.2 Wildcard Option coverage"@en .
+
+xqft:Coverage-dt-ftwildcardoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftwildcardoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ThesaurusOption ;
+    rdfs:label "3.4.3 Thesaurus Option coverage"@en .
+
+xqft:Coverage-dt-ftthesaurusoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftthesaurusoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:StemOption ;
+    rdfs:label "3.4.4 Stemming Option coverage"@en .
+
+xqft:Coverage-dt-ftstemoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftstemoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:CaseOption ;
+    rdfs:label "3.4.5 Case Option coverage"@en .
+
+xqft:Coverage-dt-ftcaseoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftcaseoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:DiacriticsOption ;
+    rdfs:label "3.4.6 Diacritics Option coverage"@en .
+
+xqft:Coverage-dt-ftdiacriticsoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftdiacriticsoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:StopWordOption ;
+    rdfs:label "3.4.7 Stop Word Option coverage"@en .
+
+xqft:Coverage-dt-ftstopwordoption a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftstopwordoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ExtensionOption ;
+    rdfs:label "3.4.8 Extension Option coverage"@en .
+
+xqft:Coverage-doc-xquery30-FTUnaryNot a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery30-FTUnaryNot" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:OrSelection ;
+    rdfs:label "3.5.1 Or-Selection coverage"@en .
+
+xqft:Coverage-dt-or-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-or-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:AndSelection ;
+    rdfs:label "3.5.2 And-Selection coverage"@en .
+
+xqft:Coverage-dt-and-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-and-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:MildNotSelection ;
+    rdfs:label "3.5.3 Mild-Not Selection coverage"@en .
+
+xqft:Coverage-dt-mild-not-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-mild-not-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:NotSelection ;
+    rdfs:label "3.5.4 Not-Selection coverage"@en .
+
+xqft:Coverage-dt-ftposfilter a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ftposfilter" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:OrderedSelection ;
+    rdfs:label "3.6.1 Ordered Selection coverage"@en .
+
+xqft:Coverage-dt-ordered-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-ordered-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:WindowSelection ;
+    rdfs:label "3.6.2 Window Selection coverage"@en .
+
+xqft:Coverage-dt-window-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-window-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:DistanceSelection ;
+    rdfs:label "3.6.3 Distance Selection coverage"@en .
+
+xqft:Coverage-dt-distance-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-distance-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ScopeSelection ;
+    rdfs:label "3.6.4 Scope Selection coverage"@en .
+
+xqft:Coverage-dt-scope-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-scope-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:AnchoringSelection ;
+    rdfs:label "3.6.5 Anchoring Selection coverage"@en .
+
+xqft:Coverage-dt-anchoring-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-anchoring-selection" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:IgnoreOption ;
+    rdfs:label "3.7 Ignore Option coverage"@en .
+
+xqft:Coverage-IgnoredNodesDef a cov:ClauseCoverage ;
+    cov:clauseNumber "IgnoredNodesDef" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ExtensionSelection ;
+    rdfs:label "3.8 Extension Selections coverage"@en .
+
+xqft:Coverage-4-1-tokenization a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-tokenization" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:Tokenization ;
+    cov:addressedBy xqft:TokenizedSpan ;
+    cov:addressedBy xqft:FullTextUnit ;
+    cov:addressedBy xqft:Token ;
+    cov:addressedBy xqft:Sentence ;
+    cov:addressedBy xqft:Paragraph ;
+    rdfs:label "4.1 Tokenization coverage"@en .
+
+xqft:Coverage-TokenizationDef a cov:ClauseCoverage ;
+    cov:clauseNumber "TokenizationDef" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "4.1.1 Examples coverage"@en .
+
+xqft:Coverage-1005 a cov:ClauseCoverage ;
+    cov:clauseNumber "1005" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section gives an XML spelling of tokens or of AllMatches. The spelled individuals are xqft:Token, xqft:AllMatches, and xqft:Match. The spelling is not a second class, and it is not a subclass of xml1:Element." ;
+    rdfs:label "4.1.2 Representations of Tokenized Text and Matching coverage"@en .
+
+xqft:Coverage-4-2-1-1-formal-model a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-1-formal-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:AllMatches ;
+    cov:addressedBy xqft:Match ;
+    cov:addressedBy xqft:StringInclude ;
+    cov:addressedBy xqft:StringExclude ;
+    rdfs:label "4.2.1.1 Formal Model coverage"@en .
+
+xqft:Coverage-StringExcludeDef a cov:ClauseCoverage ;
+    cov:clauseNumber "StringExcludeDef" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "4.2.1.2 Examples coverage"@en .
+
+xqft:Coverage-4-2-1-3-xml-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-3-xml-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.1.3 XML representation coverage"@en .
+
+xqft:Coverage-4-2-2-xml-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-2-xml-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.2 XML Representation coverage"@en .
+
+xqft:Coverage-4-2-3-the-evaluate-function a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-3-the-evaluate-function" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.3 The  evaluate  function coverage"@en .
+
+xqft:Coverage-4-2-4-ftwords a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-4-ftwords" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.4 FTWords coverage"@en .
+
+xqft:Coverage-4-2-5-1-types a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-1-types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.1 Types coverage"@en .
+
+xqft:Coverage-4-2-5-2-high-level-semantics a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-2-high-level-semantics" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.2 High-Level Semantics coverage"@en .
+
+xqft:Coverage-4-2-5-3-formal-semantics-functions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-3-formal-semantics-functions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.3 Formal Semantics Functions coverage"@en .
+
+xqft:Coverage-4-2-5-4-ftcaseoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-4-ftcaseoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.4 FTCaseOption coverage"@en .
+
+xqft:Coverage-4-2-5-5-ftdiacriticsoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-5-ftdiacriticsoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.5 FTDiacriticsOption coverage"@en .
+
+xqft:Coverage-4-2-5-6-ftstemoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-6-ftstemoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.6 FTStemOption coverage"@en .
+
+xqft:Coverage-4-2-5-7-ftthesaurusoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-7-ftthesaurusoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.7 FTThesaurusOption coverage"@en .
+
+xqft:Coverage-4-2-5-8-ftstopwordoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-8-ftstopwordoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.8 FTStopWordOption coverage"@en .
+
+xqft:Coverage-4-2-5-9-ftlanguageoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-9-ftlanguageoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.9 FTLanguageOption coverage"@en .
+
+xqft:Coverage-4-2-5-10-ftwildcardoption a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-5-10-ftwildcardoption" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.5.10 FTWildCardOption coverage"@en .
+
+xqft:Coverage-4-2-6-1-ftor a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-1-ftor" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.1 FTOr coverage"@en .
+
+xqft:Coverage-4-2-6-2-ftand a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-2-ftand" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.2 FTAnd coverage"@en .
+
+xqft:Coverage-4-2-6-3-ftunarynot a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-3-ftunarynot" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.3 FTUnaryNot coverage"@en .
+
+xqft:Coverage-4-2-6-4-ftmildnot a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-4-ftmildnot" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.4 FTMildNot coverage"@en .
+
+xqft:Coverage-4-2-6-5-ftorder a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-5-ftorder" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.5 FTOrder coverage"@en .
+
+xqft:Coverage-4-2-6-6-ftscope a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-6-ftscope" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.6 FTScope coverage"@en .
+
+xqft:Coverage-4-2-6-7-ftcontent a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-7-ftcontent" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.7 FTContent coverage"@en .
+
+xqft:Coverage-4-2-6-8-ftwindow a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-8-ftwindow" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.8 FTWindow coverage"@en .
+
+xqft:Coverage-4-2-6-9-ftdistance a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-9-ftdistance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.9 FTDistance coverage"@en .
+
+xqft:Coverage-4-2-6-10-fttimes a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-6-10-fttimes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states the fts:evaluate recursion or an Apply function over token positions. An unbounded walk of token positions is not an OWL cardinality restriction and not a fixed-depth SHACL shape. The recommendation states that an implementation need not execute these functions. The selection or option class is encoded with the syntax section." ;
+    rdfs:label "4.2.6.10 FTTimes coverage"@en .
+
+xqft:Coverage-4-3-ftcontainsexpr a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-ftcontainsexpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextContainsExpression ;
+    rdfs:label "4.3 FTContainsExpr coverage"@en .
+
+xqft:Coverage-4-4-scoring a cov:ClauseCoverage ;
+    cov:clauseNumber "4-4-scoring" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:Scoring ;
+    rdfs:label "4.4 Scoring coverage"@en .
+
+xqft:Coverage-4-5-example a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "4.5 Example coverage"@en .
+
+xqft:Coverage-5-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "5-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextProcessor ;
+    cov:addressedBy xqft:MinimalConformance ;
+    rdfs:label "5 Conformance coverage"@en .
+
+xqft:Coverage-should a cov:ClauseCoverage ;
+    cov:clauseNumber "should" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:MinimalConformance ;
+    rdfs:label "5.1 Minimal Conformance coverage"@en .
+
+xqft:Coverage-5-2-1-ftmildnot-operator a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-1-ftmildnot-operator" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:MildNotFeature ;
+    rdfs:label "5.2.1 FTMildNot Operator coverage"@en .
+
+xqft:Coverage-5-2-2-ftunarynot-operator a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-2-ftunarynot-operator" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:UnaryNotFeature ;
+    rdfs:label "5.2.2 FTUnaryNot Operator coverage"@en .
+
+xqft:Coverage-id-Negation-Restriction-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "id-Negation-Restriction-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextUnit ;
+    cov:addressedBy xqft:FullTextBigUnit ;
+    cov:addressedBy xqft:UnitFeature ;
+    rdfs:label "5.2.3 FTUnit and FTBigUnit coverage"@en .
+
+xqft:Coverage-5-2-4-ftorder-operator a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-4-ftorder-operator" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:OrderFeature ;
+    rdfs:label "5.2.4 FTOrder Operator coverage"@en .
+
+xqft:Coverage-id-Order-Operator-Restriction a cov:ClauseCoverage ;
+    cov:clauseNumber "id-Order-Operator-Restriction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ScopeFeature ;
+    rdfs:label "5.2.5 FTScope Operator coverage"@en .
+
+xqft:Coverage-5-2-6-ftwindow-operator a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-6-ftwindow-operator" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:WindowFeature ;
+    rdfs:label "5.2.6 FTWindow Operator coverage"@en .
+
+xqft:Coverage-id-Window-Operator-Restriction a cov:ClauseCoverage ;
+    cov:clauseNumber "id-Window-Operator-Restriction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:DistanceFeature ;
+    rdfs:label "5.2.7 FTDistance Operator coverage"@en .
+
+xqft:Coverage-id-Distance-Operator-Restriction a cov:ClauseCoverage ;
+    cov:clauseNumber "id-Distance-Operator-Restriction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:TimesFeature ;
+    rdfs:label "5.2.8 FTTimes Operator coverage"@en .
+
+xqft:Coverage-5-2-9-ftcontent-operator a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-9-ftcontent-operator" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:ContentFeature ;
+    rdfs:label "5.2.9 FTContent Operator coverage"@en .
+
+xqft:Coverage-5-2-10-ftcaseoption a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-10-ftcaseoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:CaseFeature ;
+    rdfs:label "5.2.10 FTCaseOption coverage"@en .
+
+xqft:Coverage-5-2-11-ftstopwordoption a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-11-ftstopwordoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:StopWordFeature ;
+    rdfs:label "5.2.11 FTStopWordOption coverage"@en .
+
+xqft:Coverage-5-2-12-ftlanguageoption a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-12-ftlanguageoption" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:LanguageFeature ;
+    rdfs:label "5.2.12 FTLanguageOption coverage"@en .
+
+xqft:Coverage-id-Single-Language-Restriction a cov:ClauseCoverage ;
+    cov:clauseNumber "id-Single-Language-Restriction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:IgnoreFeature ;
+    rdfs:label "5.2.13 FTIgnoreOption coverage"@en .
+
+xqft:Coverage-5-2-14-scoring a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-14-scoring" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:Scoring ;
+    cov:addressedBy xqft:ScoringFeature ;
+    rdfs:label "5.2.14 Scoring coverage"@en .
+
+xqft:Coverage-5-2-15-weights a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-15-weights" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:DynamicFullTextError ;
+    cov:addressedBy xqft:WeightFeature ;
+    rdfs:label "5.2.15 Weights coverage"@en .
+
+xqft:Coverage-a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "a-ebnf-for-xquery-3-0-grammar-with-full-text-extensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix restates the XQuery 3.0 grammar of 08 April 2014, or the XPath 3.0 grammar of that date, with full-text productions. The extractor found no separate production rows. A class per production would restate that other grammar. The full-text constructs are the classes in the language module. The token language of the EBNF is not an OWL cardinality restriction." ;
+    rdfs:label "A EBNF for XQuery  3.0  Grammar with Full Text extensions coverage"@en .
+
+xqft:Coverage-prod-xquery30-EQName a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xquery30-EQName" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix restates the XQuery 3.0 grammar of 08 April 2014, or the XPath 3.0 grammar of that date, with full-text productions. The extractor found no separate production rows. A class per production would restate that other grammar. The full-text constructs are the classes in the language module. The token language of the EBNF is not an OWL cardinality restriction." ;
+    rdfs:label "A.1 Terminal Symbols coverage"@en .
+
+xqft:Coverage-prod-xquery30-CommentContents a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xquery30-CommentContents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix restates the XQuery 3.0 grammar of 08 April 2014, or the XPath 3.0 grammar of that date, with full-text productions. The extractor found no separate production rows. A class per production would restate that other grammar. The full-text constructs are the classes in the language module. The token language of the EBNF is not an OWL cardinality restriction." ;
+    rdfs:label "B EBNF for XPath  3.0  Grammar with Full-Text extensions coverage"@en .
+
+xqft:Coverage-prod-xpath30-EQName a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xpath30-EQName" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix restates the XQuery 3.0 grammar of 08 April 2014, or the XPath 3.0 grammar of that date, with full-text productions. The extractor found no separate production rows. A class per production would restate that other grammar. The full-text constructs are the classes in the language module. The token language of the EBNF is not an OWL cardinality restriction." ;
+    rdfs:label "B.1 Terminal Symbols coverage"@en .
+
+xqft:Coverage-prod-xpath30-CommentContents a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xpath30-CommentContents" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextStaticContext ;
+    rdfs:label "C Static Context Components coverage"@en .
+
+xqft:Coverage-d-error-conditions a cov:ClauseCoverage ;
+    cov:clauseNumber "d-error-conditions" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:StaticFullTextError ;
+    rdfs:label "D Error Conditions coverage"@en .
+
+xqft:Coverage-ERRXQST0079 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERRXQST0079" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:FullTextContainsExpression ;
+    rdfs:label "E XML Syntax (XQueryX) for XQuery and XPath Full Text 3.0 coverage"@en .
+
+xqft:Coverage-e-1-xqueryx-representation-of-xquery-and-xpath-full-text-3-0 a cov:ClauseCoverage ;
+    cov:clauseNumber "e-1-xqueryx-representation-of-xquery-and-xpath-full-text-3-0" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is the XML schema that spells a full-text query. xqft:FullTextContainsExpression aligns with xml1:Element and is not a subclass of it. xml1:Element, skos:definition, is a node delimited by tags and classified by exactly one element type. The schema is not a second language." ;
+    rdfs:label "E.1 XQueryX representation of XQuery and XPath Full Text 3.0 coverage"@en .
+
+xqft:Coverage-e-2-xqueryx-stylesheet-for-xquery-and-xpath-full-text-3-0 a cov:ClauseCoverage ;
+    cov:clauseNumber "e-2-xqueryx-stylesheet-for-xquery-and-xpath-full-text-3-0" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is a stylesheet from the XML spelling into the language. The transform is not the language, and this module does not axiomatize an XSLT processor." ;
+    rdfs:label "E.2 XQueryX stylesheet for XQuery and XPath Full Text 3.0 coverage"@en .
+
+xqft:Coverage-e-3-1-1-xquery-solution-in-xquery-and-xpath-full-text-3-0-use-cases a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-1-1-xquery-solution-in-xquery-and-xpath-full-text-3-0-use-cases" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "E.3.1.1 XQuery solution in XQuery and XPath Full Text  3.0  Use Cases: coverage"@en .
+
+xqft:Coverage-e-3-1-2-a-solution-in-full-text-xqueryx a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-1-2-a-solution-in-full-text-xqueryx" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "E.3.1.2 A Solution in Full Text XQueryX: coverage"@en .
+
+xqft:Coverage-e-3-1-3-transformation-of-full-text-xqueryx-solution-into-xquery-full-text a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-1-3-transformation-of-full-text-xqueryx-solution-into-xquery-full-text" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section illustrates a construct already named by a class. An illustrative query is not a second construct." ;
+    rdfs:label "E.3.1.3 Transformation of Full Text XQueryX Solution into XQuery Full Text coverage"@en .
+
+xqft:Coverage-f-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "f-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section lists bibliographic entries. Those entries are citation records in ontology/references.ttl. A bibliography is a list of publications. The spine does not import the citation vocabulary." ;
+    rdfs:label "F.1 Normative References coverage"@en .
+
+xqft:Coverage-RFC4647 a cov:ClauseCoverage ;
+    cov:clauseNumber "RFC4647" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section lists bibliographic entries. Those entries are citation records in ontology/references.ttl. A bibliography is a list of publications. The spine does not import the citation vocabulary." ;
+    rdfs:label "F.2 Non-normative References coverage"@en .
+
+xqft:Coverage-UAX29 a cov:ClauseCoverage ;
+    cov:clauseNumber "UAX29" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section names contributors. It states no language construct." ;
+    rdfs:label "G Acknowledgements (Non-Normative) coverage"@en .
+
+xqft:Coverage-h-glossary-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "h-glossary-non-normative" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqft:MinimalConformance ;
+    rdfs:label "H Glossary (Non-Normative) coverage"@en .
+
+xqft:Coverage-GLdt-window-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "GLdt-window-selection" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The checklist repeats implementation-defined choices. Tokenization and match options are xqft:Tokenization and xqft:MatchOption. The character-level boundary procedure depends on Unicode Standard Annex #29, revision 11, 2006, which has no ontology in this closure." ;
+    rdfs:label "I Checklist of Implementation-Defined Features (Non-Normative) coverage"@en .
+
+xqft:Coverage-j-change-log-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "j-change-log-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The change log records editorial history. It states no construct of the 24 November 2015 language." ;
+    rdfs:label "J Change Log (Non-Normative) coverage"@en .
+

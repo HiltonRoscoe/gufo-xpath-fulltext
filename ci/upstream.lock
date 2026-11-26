@@ -1,0 +1,12 @@
+# Pinned upstreams for the generated repository.
+# gufo-coverage and gufo-harness are Maven-installed by CI; every other pin is
+# bridged as a sibling checkout. Refs are tags or SHAs; never branches.
+# Bumped only via cascade PRs (dep-updated).
+# Coverage, harness, and markup are the archetype lock.
+# xdm31 and xquery31 are catalog dependsOn pins. The bibliographic entries
+# do not match their modeled editions, so the spine does not owl:imports them.
+gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3
+gufo-harness=56e542d3e188f9cc96c2591f2ba8a86360cf2f1b
+gufo-markup=9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5
+gufo-xdm31=0347265648c9e1944aefffd180132b10e2f08540
+gufo-xquery31=c99fe3e18f7c6c388a0f9e24cd2f240938327009

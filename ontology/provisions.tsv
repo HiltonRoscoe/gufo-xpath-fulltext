@@ -1,0 +1,48 @@
+1-1-full-text-search-and-xml	SHOULD	Tokenization, including the definition of the term "tokens", SHOULD be implementation-defined .
+1-1-full-text-search-and-xml	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interpret the results of tokenization.
+noid_d3e686.doc-xquery30-ComparisonExpr	SHOULD	An XQuery and XPath Full Text 3.0 processor SHOULD try to use the information available in xml:lang for processing of collations, as well as the various match options defined in Section 3.4 Match Options .
+doc-xquery30-LetBinding	MUST	However, scoring algorithms MUST conform to the constraint that when no explicit weight is specified, the default weight is 1.0.
+dt-ftprimary	MUST	The weight MUST have an absolute value between 0.0 and 1000.0 inclusive.
+dt-match-option-order	MAY	The "language" option MAY influence the behavior of other match options in an implementation-defined way.
+dt-match-option-order	MAY	An implementation MAY choose to use private extensions introduced by a singleton 'x' for additional language identifiers, or other singletons for registered extensions as described in sec.
+dt-match-option-order	MUST	An implementation MUST treat language identifiers that [BCP 47] defines as equivalent as identifying the same language.
+dt-ftwildcardoption	SHOULD	The set of relationships supported by an implementation is implementation-defined , but implementations SHOULD support the relationships defined in [ISO 2788] .
+dt-ftwildcardoption	MAY	Note: For historical reasons, an implementation MAY allow an FTLiteralRange to have subexpressions more general than IntegerLiterals, and MAY even allow its subexpressions to be dynamically evaluated.
+dt-anchoring-selection	MAY	Note: Nodes MAY be ignored during indexing and during query processing.
+4-1-tokenization	SHOULD	Each token is assigned a starting and ending position.] Tokenization, including the definition of the term "token", SHOULD be implementation-defined .
+4-1-tokenization	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interprete the results of tokenization.
+4-1-tokenization	MUST	Tokenization MUST conform to these constraints: Each token MUST consist of one or more characters.
+4-1-tokenization	MUST	Tokenization of an item MUST include only tokens derived from the string value of that item.
+4-1-tokenization	SHOULD	The tokenizer SHOULD , when tokenizing two equal items, identify the same tokens in each.
+4-1-tokenization	MUST	The starting and ending position of a token MUST be integers, and the starting position MUST be less than or equal to the ending position.
+4-1-tokenization	MUST	The tokenizer MUST preserve the containment hierarchy (paragraphs contain sentences contain tokens) by adhering to the following constraints: Each token is contained in at most one sentence and at most one paragraph.
+5-conformance	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MAY means that an item is truly optional.] [ Definition : SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.] An XQuery and XPath Full Text 3.0 processor that claims to conform to this specification MUST include a claim of Minimal Conformance as defined in 5.1 Minimal Conformance .
+5-conformance	MAY	In addition to a claim of Minimal Conformance, it MAY claim conformance to one or more optional features defined in 5.2 Optional Features
+should	MUST	Minimal Conformance to this specification MUST include all of the following items: Minimal support for XQuery 3.0 [XQuery 3.0: An XML Query Language] or XPath 3.0 [XML Path Language (XPath) 3.0] .
+should	MAY	The optional features of XQuery 3.0 [XQuery 3.0: An XML Query Language] or XPath 3.0 [XML Path Language (XPath) 3.0] MAY be supported.
+should	MUST	If an implementation does not provide a given optional operator or match option, it MUST implement any requirements specified in 5.2 Optional Features for implementations that do not provide that operator or match option.
+5-2-1-ftmildnot-operator	MUST	If it does not support FTMildNot and encounters one in a full-text query, then it MUST raise an error [ err:FTST0001 ].
+5-2-2-ftunarynot-operator	MUST	If the implementation does enforce one or both of these restrictions on FTUnaryNot and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0002 ].
+id-Negation-Restriction-2	MUST	If an implementation does not support one or more choices of FTUnit or FTBigUnit and encounters an unsupported FTUnit or FTBigUnit in a full-text query, then it MUST raise an error [ err:FTST0003 ].
+5-2-4-ftorder-operator	MUST	FTOrder may only appear directly succeeding an FTWindow or an FTDistance operator.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0010 ].
+id-Order-Operator-Restriction	MUST	If it does not support FTScope and encounters one in a full-text query, then it MUST raise an error [ err:FTST0004 ].
+5-2-6-ftwindow-operator	MUST	FTWindow can only be applied to an FTOr that is either a single FTWords or a combination of FTWords involving only the operators ftand and ftor.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0011 ].
+id-Window-Operator-Restriction	MUST	FTDistance can only be applied to an FTOr that is either a single FTWords or a combination of FTWords involving only the operators ftand and ftor.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0011 ].
+id-Distance-Operator-Restriction	MUST	If it does not support FTTimes and encounters one in a full-text query, then it MUST raise an error [ err:FTST0005 ].
+5-2-9-ftcontent-operator	MUST	If it does not support FTContent and encounters one in a full-text query, then it MUST raise an error [ err:FTST0012 ].
+5-2-10-ftcaseoption	MUST	If it does not support these choices for the FTCaseOption and encounters an unsupported choice in a full-text query, then it MUST raise an error [ err:FTST0015 ].
+5-2-11-ftstopwordoption	MUST	If it does not support FTStopWordOption and encounters one in a full-text query, then it MUST raise an error [ err:FTST0006 ].
+5-2-11-ftstopwordoption	MUST	If it supports FTStopWordOption in the prolog, but not in the body of a query, and encounters one in the body of a query it MUST raise an error [ err:FTST0006 ].
+5-2-11-ftstopwordoption	MUST	If it does not support the StringLiteral alternative of FTStopWords and encounters such an alternative in a full-text query, then it MUST raise an error [ err:FTST0006 ].
+5-2-12-ftlanguageoption	MUST	If a full-text query contains more than one FTLanguageOption in its body and the prolog, then the languages specified must be the same.] If the implementation does enforce this restriction and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0013 ].
+id-Single-Language-Restriction	MUST	If the operand of FTIgnoreOption violates the implementation-defined restriction on that operand, it MUST raise an error [ err:FTST0007 ].
+5-2-14-scoring	MUST	If the implementation does enforce such restrictions and encounters a full-text query that does not obey the restriction then it MUST raise an error [ err:FTST0014 ].
+5-2-15-weights	MUST	If an implementation does enforce this restriction and encounters a full-text query that uses a negative weight, it MUST raise an error [ err:FTDY0016 ].
+ERRXQST0079	MAY	[XQuery and XPath Full Text 3.0 Requirements and Use Cases] , section 5.4, XML Syntax, states "XQuery and XPath Full Text MAY have more than one syntax binding.
+ERRXQST0079	MUST	One query language syntax MUST be expressed in XML in a way that reflects the underlying structure of the query.
+h-glossary-non-normative	MAY	may MAY means that an item is truly optional.
+h-glossary-non-normative	MUST	must MUST means that the item is an absolute requirement of the specification.
+h-glossary-non-normative	SHOULD	should SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.
+GLdt-window-selection	SHOULD	Tokenization, including the definition of the term "tokens", SHOULD be implementation-defined .
+GLdt-window-selection	SHOULD	Implementations SHOULD expose the rules and sample results of tokenization as much as possible to enable users to predict and interpret the results of tokenization.
+GLdt-window-selection	MAY	It MAY influence the behavior of other match options in an implementation-defined way.
