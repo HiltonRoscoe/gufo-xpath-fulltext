@@ -27,19 +27,30 @@
 #
 # XPath 3.1 modeled edition "XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017".
 # Cited edition "XML Path Language (XPath) 3.0, 08 April 2014". Not imported.
+# These owner axioms of xpath31:StaticContext hold of xqft:FullTextStaticContext:
+# skos:definition "The information available while an expression is analyzed, before it is evaluated."
+# Disjointness with xpath31:DynamicContext, xpath31:Focus, xpath31:CompatibilityMode,
+# and xpath31:StaticBaseUri. The modeled edition is XPath 3.1, 21 March 2017.
+# The cited static context is the XPath 3.0 context of 08 April 2014 plus full-text match options.
+# That edition difference is why it is not a subclass and not an import.
 # This owner axiom is false of xqft:FullTextContainsExpression:
-# xpath31:Expression, skos:definition "An XPath 3.1 expression. Its value is one sequence."
-# The comment on that class says the sequence may contain function items, maps, and arrays.
-# Full Text 3.0 extends XPath 3.0 and uses XDM 3.0. It is not that expression.
+# xpath31:Expression, skos:definition, the sentence "An XPath 3.1 expression."
+# A contains expression extends XPath 3.0 of 08 April 2014.
+# The sentence "Its value is one sequence" holds. Section 2.2.1 returns a Boolean,
+# and section 2.1 returns that Boolean as the XDM value after AllMatches is converted.
 #
 # Functions and Operators 3.1 modeled edition
 # "XPath and XQuery Functions and Operators 3.1, W3C Recommendation 21 March 2017".
 # Cited edition "XQuery and XPath Functions and Operators 3.0, 08 April 2014". Not imported.
 # The fts: description functions are not that library.
 #
-# BCP 47 modeled edition "RFC 5646 (September 2009) and RFC 4647 (September 2006)".
+# BCP 47 modeled documents "RFC 5646 (September 2009) and RFC 4647 (September 2006)".
 # Cited edition "BCP 47, which leads to RFC 4646 and RFC 4647 and replaces RFC 3066".
-# Not imported. xqft:LanguageIdentifier is not a subclass of bcp47:Langtag.
+# The citation leads to RFC 4646. Not imported. Not a subclass.
+# This owner axiom is false of xqft:LanguageIdentifier: bcp47:LanguageTag is equivalent
+# to the union of bcp47:Langtag, bcp47:PrivateUseTag, and bcp47:GrandfatheredTag.
+# Section 3.4.1 leaves the valid identifier set implementation-defined, so that
+# closed union is false. The optional extlang slot on bcp47:Langtag is not a false axiom.
 #
 # XML modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
 # The host leaves the XML edition implementation-defined. Not imported.
