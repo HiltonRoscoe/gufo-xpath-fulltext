@@ -1,0 +1,27 @@
+machine QueryTokenization /* Query-string tokenization, clause 2.1 step FT2.1 and clause 4.3. tokenize is xqft:Tokenization. It is enabled from idle and ends queryTokenized. */
+
+sees QueryTokens
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event tokenize
+  any p q
+  where
+  @grd_phase phase=idle
+  @grd_p p∈Processor
+  @grd_q q∈QueryToken
+  then
+  @act_phase phase ≔ queryTokenized
+  end
+
+end
