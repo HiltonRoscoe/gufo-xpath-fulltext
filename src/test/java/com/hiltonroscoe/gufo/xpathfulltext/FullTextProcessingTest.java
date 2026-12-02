@@ -90,7 +90,7 @@ class FullTextProcessingTest {
                 "xqft:EventB-evaluate",
                 "xqft:EventB-evaluate-ok",
                 "xqft:EventB-evaluate-weight",
-                "xqft:EventB-evaluate-mildNot",
+                "xqft:EventB-evaluate-mildnot",
                 "xqft:EventB-evaluate-wildcard",
                 "xqft:EventB-evaluate-host",
                 "xqft:EventB-glue",
