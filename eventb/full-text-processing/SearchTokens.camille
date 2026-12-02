@@ -1,0 +1,29 @@
+context SearchTokens /* Shallow carriers for search-context tokenization and full-text evaluation. Processor, Selection, and Token are the ontology classes. Phase, StaticCase, and Fault are machine state. Fault is not a copy of the error classes. */
+
+sets
+  Processor
+  Selection
+  Token
+  Phase
+  StaticCase
+  Fault
+
+constants
+  queryTokenized
+  itemTokenized
+  matched
+  failed
+  allowed
+  rejected
+  none
+  weight
+  mildNot
+  wildcard
+  host
+
+axioms
+  @phases partition(Phase,{queryTokenized},{itemTokenized},{matched},{failed})
+  @static_cases partition(StaticCase,{allowed},{rejected})
+  @faults partition(Fault,{none},{weight},{mildNot},{wildcard},{host})
+
+end

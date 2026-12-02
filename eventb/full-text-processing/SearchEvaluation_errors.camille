@@ -1,0 +1,118 @@
+machine SearchEvaluation_errors /* Superposition. errorRaised is true exactly when phase is failed. A rejected static case disables tokenization and evaluation. A dynamic fault disables a match and raises the flag. Static and dynamic error classes stay disjoint in the language module. */
+
+refines SearchEvaluation
+
+sees SearchTokens
+
+variables
+  phase
+  errorRaised
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_error errorRaised∈BOOL
+  @glue phase=failed⇔errorRaised=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ queryTokenized
+  @init_error errorRaised ≔ FALSE
+  end
+
+  event tokenize
+  refines tokenize
+  any p s t staticCase
+  where
+  @grd_phase phase=queryTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_t t∈Token
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  then
+  @act_phase phase ≔ itemTokenized
+  @act_error errorRaised ≔ FALSE
+  end
+
+  event evaluate_ok
+  refines evaluate
+  any p s staticCase fault
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  @grd_fault fault∈Fault
+  @grd_none fault=none
+  then
+  @act_phase phase ≔ matched
+  @act_error errorRaised ≔ FALSE
+  end
+
+  event evaluate_weight
+  refines evaluate
+  any p s staticCase fault
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  @grd_fault fault∈Fault
+  @grd_weight fault=weight
+  then
+  @act_phase phase ≔ failed
+  @act_error errorRaised ≔ TRUE
+  end
+
+  event evaluate_mildNot
+  refines evaluate
+  any p s staticCase fault
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  @grd_fault fault∈Fault
+  @grd_mild fault=mildNot
+  then
+  @act_phase phase ≔ failed
+  @act_error errorRaised ≔ TRUE
+  end
+
+  event evaluate_wildcard
+  refines evaluate
+  any p s staticCase fault
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  @grd_fault fault∈Fault
+  @grd_wild fault=wildcard
+  then
+  @act_phase phase ≔ failed
+  @act_error errorRaised ≔ TRUE
+  end
+
+  event evaluate_host
+  refines evaluate
+  any p s staticCase fault
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  @grd_fault fault∈Fault
+  @grd_host fault=host
+  then
+  @act_phase phase ≔ failed
+  @act_error errorRaised ≔ TRUE
+  end
+
+end
