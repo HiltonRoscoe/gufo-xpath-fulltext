@@ -1,0 +1,718 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Search-context tokenization, evaluation, and the sentences that stay out of the machines.
+# The language module does not import this document or the coverage vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#full-text-processing-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XPath Full Text search evaluation Event-B coverage"@en ;
+    rdfs:comment "FT2.2 through the AllMatches result, plus the sentences the machines do not take. Markup has no Event-B model. This registry does not import the language module."@en .
+
+xqft:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "5-conformance" ;
+    ebcov:status "context" ;
+    ebcov:subject xqft:FullTextProcessor ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor; class: Classification; claim: the carrier set of the processor a guard quantifies over. The kind axiom stays in the language module."@en ;
+    rdfs:label "processor carrier"@en .
+
+xqft:EventB-selection a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTSelection" ;
+    ebcov:status "context" ;
+    ebcov:subject xqft:FullTextSelection ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "Selection" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextSelection; class: Classification; claim: the selection is not the evaluation event. The set is the individuals a guard quantifies over."@en ;
+    rdfs:label "selection carrier"@en .
+
+xqft:EventB-token a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:status "context" ;
+    ebcov:subject xqft:Token ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "Token" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqft#TokenizedSpan. The set is the individuals a guard quantifies over."@en ;
+    rdfs:label "token carrier"@en .
+
+xqft:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition queryTokenized, itemTokenized, matched, failed. Machine state, not a gUFO class."@en ;
+    rdfs:label "search phase"@en .
+
+xqft:EventB-static-case a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "StaticCase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: static case partition allowed, rejected. Machine state for both developments. It does not copy the feature modes and it is not a situation class."@en ;
+    rdfs:label "static case"@en .
+
+xqft:EventB-fault a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SearchTokens.buc" ;
+    ebcov:rodinElement "Fault" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: fault partition none, weight, mildNot, wildcard, host. Machine state. It is not a situation class."@en ;
+    rdfs:label "dynamic fault"@en .
+
+xqft:EventB-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SearchEvaluation.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase starts queryTokenized, the after-state of query-string tokenization. The variable is machine state."@en ;
+    rdfs:label "search phase variable"@en .
+
+xqft:EventB-tokenize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "1-1-full-text-search-and-xml" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqft:Token ;
+    ebcov:rodinComponent "SearchEvaluation.bum" ;
+    ebcov:rodinElement "tokenize" ;
+    ebcov:guard "phase=queryTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "t∈Token" ;
+    ebcov:action "phase ≔ itemTokenized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Transition; claim: phase=queryTokenized, then phase=itemTokenized. Search-context tokenization is enabled only after query-string tokenization and ends itemTokenized. The query-string step is the other development, whose after-value is queryTokenized, so this after-state is its own abstract event."@en ;
+    rdfs:label "search tokenize"@en .
+
+xqft:EventB-evaluate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:rodinComponent "SearchEvaluation.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:action "phase:∈{matched,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: phase=itemTokenized, then phase is matched or failed. Evaluation is enabled only after search-context tokenization. matched means an AllMatches value was obtained. failed means a dynamic full-text error. The boolean value of the contains expression is not this after-state."@en ;
+    rdfs:label "evaluate"@en .
+
+xqft:EventB-error-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-15-weights" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "errorRaised" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: errorRaised is true exactly when phase is failed. The flag is machine state. It is not a second situation class and it does not merge the static and dynamic error classes."@en ;
+    rdfs:label "dynamic error flag"@en .
+
+xqft:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: phase=failed exactly when errorRaised is TRUE. The gluing invariant is that link."@en ;
+    rdfs:label "evaluation gluing invariant"@en .
+
+xqft:EventB-tokenize-allowed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqft:Token ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "tokenize" ;
+    ebcov:refines "tokenize" ;
+    ebcov:guard "phase=queryTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "t∈Token" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:action "phase ≔ itemTokenized" ;
+    ebcov:action "errorRaised ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Transition; claim: phase=queryTokenized and staticCase=allowed, then phase=itemTokenized. A rejected static case disables search-context tokenization. The folded codes are the same static codes as on query-string tokenization, including the host codes XPST0003, XPTY0004, XQST0013, and XQST0079. The code classes are not the subject."@en ;
+    rdfs:label "search tokenize when statically allowed"@en .
+
+xqft:EventB-evaluate-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "evaluate_ok" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:guard "fault∈Fault" ;
+    ebcov:guard "fault=none" ;
+    ebcov:action "phase ≔ matched" ;
+    ebcov:action "errorRaised ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: phase=itemTokenized and staticCase=allowed and fault=none, then phase=matched. No dynamic fault is in force, so evaluation obtains an AllMatches value and does not raise the flag."@en ;
+    rdfs:label "evaluate without a dynamic fault"@en .
+
+xqft:EventB-evaluate-weight a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftprimary" ;
+    ebcov:clauseNumber "5-2-15-weights" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "evaluate_weight" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:guard "fault∈Fault" ;
+    ebcov:guard "fault=weight" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: phase=itemTokenized and fault=weight, then phase=failed. FTDY0016 disables a match when a weight absolute value is above 1000. The code is this guard. The weight class is not the subject. Skipping the error when scores are unused is a separate unresolved sentence."@en ;
+    rdfs:label "weight dynamic error"@en .
+
+xqft:EventB-evaluate-mildnot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-and-selection" ;
+    ebcov:clauseNumber "4-2-6-4-ftmildnot" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "evaluate_mildNot" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:guard "fault∈Fault" ;
+    ebcov:guard "fault=mildNot" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: phase=itemTokenized and fault=mildNot, then phase=failed. FTDY0017 disables a match when a mild-not operand produces an AllMatches value that contains a string exclude. The code is this guard."@en ;
+    rdfs:label "mild-not dynamic error"@en .
+
+xqft:EventB-evaluate-wildcard a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftlanguageoption" ;
+    ebcov:clauseNumber "4-2-5-10-ftwildcardoption" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "evaluate_wildcard" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:guard "fault∈Fault" ;
+    ebcov:guard "fault=wildcard" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: phase=itemTokenized and fault=wildcard, then phase=failed. FTDY0020 disables a match when wildcards are in effect and the query string violates wildcard syntax. The code is this guard."@en ;
+    rdfs:label "wildcard dynamic error"@en .
+
+xqft:EventB-evaluate-host a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SearchEvaluation_errors.bum" ;
+    ebcov:rodinElement "evaluate_host" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=itemTokenized" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "s∈Selection" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:guard "fault∈Fault" ;
+    ebcov:guard "fault=host" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "errorRaised ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Transition; claim: phase=itemTokenized and fault=host, then phase=failed. FOCH0002 and the dynamic half of XPTY0004 disable a match. Those host classes are not in this closure and are not the subject."@en ;
+    rdfs:label "host dynamic error"@en .
+
+xqft:EventB-xdm-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "noid_d3e686.doc-xquery30-ComparisonExpr" ;
+    ebcov:clauseNumber "dt-ftprimary" ;
+    ebcov:clauseNumber "dt-anchoring-selection" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The search context, the ignored nodes, the weight as xs:double, the window and distance integers, and the boolean result of a contains expression are values of the cited XDM 3.0 edition. This ontology does not import https://hiltonroscoe.com/ns/gufo/xdm#."@en ;
+    rdfs:label "XDM values not imported"@en .
+
+xqft:EventB-scoring a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-scoring" ;
+    ebcov:clauseNumber "5-2-14-scoring" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Scoring; carrier: none; class: Undetermined; claim: unresolved. Clause 4.4 leaves the scoring algorithm implementation-dependent, and clause 5.2.14 leaves the allowable scoring expressions implementation-defined. FTST0014 is that unresolved restriction, not a guard of a determined after-state. The numeric score is not a class in this ontology."@en ;
+    rdfs:label "scoring unresolved"@en .
+
+xqft:EventB-token-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "GLdt-window-selection" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:Token ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Undetermined; claim: unresolved. Clause 4.1 says which tokens are identified is implementation-defined, that equal items should usually yield the same tokens with implementation-defined exceptions, and that positions of overlapping tokens are implementation-dependent. The phase change is a separate sentence."@en ;
+    rdfs:label "token identity unresolved"@en .
+
+xqft:EventB-phrase-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "doc-xquery30-FTWeight" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:Phrase ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Phrase; class: Undetermined; claim: unresolved. Clause 4.1 says phrase matching over overlapping tokens is implementation-defined and may use implementation-dependent token information."@en ;
+    rdfs:label "phrase matching unresolved"@en .
+
+xqft:EventB-language-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-match-option-order" ;
+    ebcov:clauseNumber "5-2-12-ftlanguageoption" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:LanguageIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#LanguageIdentifier; class: Undetermined; claim: unresolved. Clause 3.4.1 leaves the valid identifier set implementation-defined. FTST0009 may be raised for an unsupported identifier, or the implementation may choose another implementation-defined behavior. That is not a single enabling condition."@en ;
+    rdfs:label "language identifier unresolved"@en .
+
+xqft:EventB-weight-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftprimary" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: none; class: Undetermined; claim: unresolved. Clause 3.1.1 allows an implementation to skip weight errors when scores are not evaluated. Whether FTDY0016 is raised in that case is not a single after-state. The case where the absolute value is above 1000 and the error is raised is the weight guard on evaluate_weight."@en ;
+    rdfs:label "skipped weight error unresolved"@en .
+
+xqft:EventB-negative-weight a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-15-weights" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:Weight ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Weight; class: Undetermined; claim: unresolved. Clause 5.2.15 lets an implementation constrain weights to non-negative values, and only then must a negative weight raise FTDY0016. The edition does not choose whether that constraint is in force."@en ;
+    rdfs:label "negative weight policy unresolved"@en .
+
+xqft:EventB-extension-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftstopwordoption" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:ExtensionOption ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ExtensionOption; class: Undetermined; claim: unresolved. Clause 3.4.8 gives the meaning of an extension option to the implementation under a pragma name. There is no single after-state."@en ;
+    rdfs:label "extension option unresolved"@en .
+
+xqft:EventB-extension-selection a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "IgnoredNodesDef" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:ExtensionSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ExtensionSelection; class: Undetermined; claim: unresolved. Clause 3.8 gives the meaning of an extension selection to the implementation. There is no single after-state."@en ;
+    rdfs:label "extension selection unresolved"@en .
+
+xqft:EventB-thesaurus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftwildcardoption" ;
+    ebcov:clauseNumber "4-2-5-7-ftthesaurusoption" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:QueryToken ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#QueryToken; class: Undetermined; claim: unresolved. The thesaurus relationships of ISO 2788 are a citation, not a class in this closure, and clause 3.4.3 leaves the thesaurus contents implementation-defined. Which query tokens the expansion adds is not a single after-state. FTST0018, a missing thesaurus, is a static disablement already folded into staticCase=allowed."@en ;
+    rdfs:label "thesaurus expansion unresolved"@en .
+
+xqft:EventB-stopwords a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftdiacriticsoption" ;
+    ebcov:clauseNumber "4-2-5-8-ftstopwordoption" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:Token ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Undetermined; claim: unresolved. The stop-word list is not a closed enumeration. Which tokens are ignored is not a single after-state. FTST0008, a missing list, is a static disablement already folded into staticCase=allowed."@en ;
+    rdfs:label "stop-word list unresolved"@en .
+
+xqft:EventB-evaluate-walk a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-3-the-evaluate-function" ;
+    ebcov:clauseNumber "4-2-5-2-high-level-semantics" ;
+    ebcov:clauseNumber "4-2-5-3-formal-semantics-functions" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: fts:evaluate walks the operator tree and replaces the AllMatches value at each node. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that walk is not an event added beside tokenize and evaluate. The phase machine records only that evaluation is enabled after tokenization."@en ;
+    rdfs:label "evaluate walk rejected"@en .
+
+xqft:EventB-ftwords a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTWeight" ;
+    ebcov:clauseNumber "4-2-4-ftwords" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: words matching under an any-all mode replaces the AllMatches value. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so the token-position walk of FTWords is not an event beside evaluate."@en ;
+    rdfs:label "FTWords walk rejected"@en .
+
+xqft:EventB-match-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-5-4-ftcaseoption" ;
+    ebcov:clauseNumber "4-2-5-5-ftdiacriticsoption" ;
+    ebcov:clauseNumber "4-2-5-6-ftstemoption" ;
+    ebcov:clauseNumber "4-2-5-9-ftlanguageoption" ;
+    ebcov:clauseNumber "4-2-5-10-ftwildcardoption" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: case, diacritics, stemming, language, and wildcard options change which tokens match. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so each option function over token positions is not an event beside evaluate. The closed option enumerations stay in OWL."@en ;
+    rdfs:label "match-option walks rejected"@en .
+
+xqft:EventB-ftor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTUnaryNot" ;
+    ebcov:clauseNumber "4-2-6-1-ftor" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:OrSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: an or-selection yields the matches of either operand. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that combination is not an event beside evaluate."@en ;
+    rdfs:label "FTOr walk rejected"@en .
+
+xqft:EventB-ftand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-or-selection" ;
+    ebcov:clauseNumber "4-2-6-2-ftand" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:AndSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: an and-selection yields matches that satisfy both operands. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that combination is not an event beside evaluate."@en ;
+    rdfs:label "FTAnd walk rejected"@en .
+
+xqft:EventB-ftnot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-mild-not-selection" ;
+    ebcov:clauseNumber "4-2-6-3-ftunarynot" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:NotSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a not-selection yields matches where the operand does not match. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that complement is not an event beside evaluate. FTST0002, the unary-not restriction, is a static disablement folded into staticCase=allowed."@en ;
+    rdfs:label "FTUnaryNot walk rejected"@en .
+
+xqft:EventB-ftmild a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-and-selection" ;
+    ebcov:clauseNumber "4-2-6-4-ftmildnot" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:MildNotSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a mild-not selection yields matches of the first operand except where they are part of the second. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate. FTDY0017 is the separate mildNot guard."@en ;
+    rdfs:label "FTMildNot walk rejected"@en .
+
+xqft:EventB-ftorder a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftposfilter" ;
+    ebcov:clauseNumber "4-2-6-5-ftorder" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:OrderedSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: an ordered selection keeps matches whose tokens occur in order. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate."@en ;
+    rdfs:label "FTOrder walk rejected"@en .
+
+xqft:EventB-ftscope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-distance-selection" ;
+    ebcov:clauseNumber "4-2-6-6-ftscope" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:ScopeSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a scope selection keeps matches in the same sentence or paragraph, or in different ones. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate."@en ;
+    rdfs:label "FTScope walk rejected"@en .
+
+xqft:EventB-ftcontent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-scope-selection" ;
+    ebcov:clauseNumber "4-2-6-7-ftcontent" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:AnchoringSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: an anchoring selection keeps matches at the start, at the end, or over the whole content. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate."@en ;
+    rdfs:label "FTContent walk rejected"@en .
+
+xqft:EventB-ftwindow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ordered-selection" ;
+    ebcov:clauseNumber "4-2-6-8-ftwindow" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:WindowSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a window selection keeps matches inside one window of a given number of units. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate. The integer distance is an XDM value and is not a carrier."@en ;
+    rdfs:label "FTWindow walk rejected"@en .
+
+xqft:EventB-ftdistance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-window-selection" ;
+    ebcov:clauseNumber "4-2-6-9-ftdistance" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:DistanceSelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a distance selection keeps matches at a stated distance in words, sentences, or paragraphs. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that filter is not an event beside evaluate."@en ;
+    rdfs:label "FTDistance walk rejected"@en .
+
+xqft:EventB-fttimes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTAnyallOption" ;
+    ebcov:clauseNumber "4-2-6-10-fttimes" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqft:CardinalitySelection ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Transition; claim: a cardinality selection keeps matches whose count is at least, at most, exactly, or in a range. CamilleToRodin rejects variant and accepts no assignment of a position-walk result, so that count is not an event beside evaluate."@en ;
+    rdfs:label "FTTimes walk rejected"@en .
+
+xqft:EventB-containment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:Token ;
+    ebcov:subject xqft:Sentence ;
+    ebcov:subject xqft:Paragraph ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Token; class: Shape; claim: order token, sentence, paragraph. Paragraphs contain sentences and sentences contain tokens. Sentence ranges do not overlap, paragraph ranges do not overlap, and every position from the least start to the greatest end is covered by some token. The shape is not a phase. The functional links stay in the language module."@en ;
+    rdfs:label "containment shape"@en .
+
+xqft:EventB-span-ends a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:TokenizedSpan ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#TokenizedSpan; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xqft#startPosition. A span has a start and an end, and the start is not after the end. A token is one or more characters. That is true of the span with no before and no after."@en ;
+    rdfs:label "span ends"@en .
+
+xqft:EventB-units a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-1-tokenization" ;
+    ebcov:clauseNumber "id-Negation-Restriction-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextUnit ;
+    ebcov:subject xqft:FullTextBigUnit ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextUnit; class: Classification; claim: enumeration token, sentence, paragraph. The unit types categorize tokenized span. A phrase is not a unit. That enumeration is not a phase."@en ;
+    rdfs:label "full-text units"@en .
+
+xqft:EventB-match-model a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-1-1-formal-model" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:subject xqft:Match ;
+    ebcov:subject xqft:StringInclude ;
+    ebcov:subject xqft:StringExclude ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqft#StringInclude and https://hiltonroscoe.com/ns/gufo/xqft#StringExclude. A match is a set of included and excluded spans. The individuals co-exist. That is not a phase."@en ;
+    rdfs:label "match model"@en .
+
+xqft:EventB-xml-spelling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1005" ;
+    ebcov:clauseNumber "4-2-1-3-xml-representation" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:Token ;
+    ebcov:subject xqft:AllMatches ;
+    ebcov:subject xqft:Match ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AllMatches; class: Classification; claim: the XML spelling is not a second carrier. The spelled individuals are the token, AllMatches, and match classes. xml:Element is not imported."@en ;
+    rdfs:label "XML spelling of matches"@en .
+
+xqft:EventB-selection-nesting a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-2-xml-representation" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextSelection ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextSelection; class: Shape; claim: order nested selection. Selections nest under selections and those parts co-exist. The XML spelling is not a second carrier. The shape is not a phase. Score weights do not change the AllMatches value; scoring stays unresolved."@en ;
+    rdfs:label "nested selections"@en .
+
+xqft:EventB-option-spelling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-5-1-types" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:MatchOption ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#MatchOption; class: Classification; claim: the XML spelling is not a second carrier. The spelled individuals are the match option classes. xml:Element is not imported."@en ;
+    rdfs:label "XML spelling of match options"@en .
+
+xqft:EventB-errors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:StaticFullTextError ;
+    ebcov:subject xqft:DynamicFullTextError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#StaticFullTextError; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqft#DynamicFullTextError. Both are situation types under markup:Violation. The machine flag does not merge them. One class per error code would not state the condition."@en ;
+    rdfs:label "error situations"@en .
+
+xqft:EventB-weight-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftprimary" ;
+    ebcov:clauseNumber "doc-xquery30-LetBinding" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:Weight ;
+    ebcov:subject xqft:DefaultWeight ;
+    ebcov:subject xqft:WeightMagnitudeConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#Weight; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xqft#absoluteValue. A weight absolute value is a decimal from 0.0 through 1000.0, and the default weight is 1.0. The constraint is not the weight. That is true with no before and no after."@en ;
+    rdfs:label "weight magnitude"@en .
+
+xqft:EventB-score-variable a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-LetBinding" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:ScoreVariable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ScoreVariable; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqft#Scoring. The variable is not the scoring event. The numeric score is not a class in this ontology."@en ;
+    rdfs:label "score variable"@en .
+
+xqft:EventB-static-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "WeightDeclarationsDef" ;
+    ebcov:clauseNumber "prod-xpath30-CommentContents" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextStaticContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextStaticContext; class: Classification; claim: the static context carries the default match options. It is information present while a selection is analyzed. It is not a phase, and the XPath 3.1 static context is not imported."@en ;
+    rdfs:label "static context"@en .
+
+xqft:EventB-contains a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "noid_d3e686.doc-xquery30-ComparisonExpr" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "ERRXQST0079" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextContainsExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextContainsExpression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqft#FullTextEvaluation. The comparison is not the evaluation event. XPath expressions and XML elements are not imported, so it is not a subclass of either."@en ;
+    rdfs:label "contains expression"@en .
+
+xqft:EventB-option-enums a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-ftlanguageoption" ;
+    ebcov:clauseNumber "dt-ftthesaurusoption" ;
+    ebcov:clauseNumber "dt-ftstemoption" ;
+    ebcov:clauseNumber "dt-ftcaseoption" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:WildcardOption ;
+    ebcov:subject xqft:StemOption ;
+    ebcov:subject xqft:CaseOption ;
+    ebcov:subject xqft:DiacriticsOption ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#CaseOption; class: Classification; claim: enumeration caseSensitive, caseInsensitive, lowercase, uppercase, and the closed wildcard, stemming, and diacritics pairs. Those individuals stay in the language module. The shape is not a phase."@en ;
+    rdfs:label "match option enumerations"@en .
+
+xqft:EventB-language-option a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-match-option-order" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:LanguageOption ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#LanguageOption; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqft#MatchOption. The option is not a closed set of identifiers. Which identifiers are accepted stays unresolved."@en ;
+    rdfs:label "language option"@en .
+
+xqft:EventB-anyall a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTWeight" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:AnyAllMode ;
+    ebcov:subject xqft:AnyMode ;
+    ebcov:subject xqft:AllMode ;
+    ebcov:subject xqft:AnyWordMode ;
+    ebcov:subject xqft:AllWordsMode ;
+    ebcov:subject xqft:PhraseMode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#AnyAllMode; class: Classification; claim: enumeration any, all, any word, all words, phrase. Each mode is a subclass of words selection. The modes co-exist as a closed set. That is not a phase."@en ;
+    rdfs:label "any-all modes"@en .
+
+xqft:EventB-selection-taxonomy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTSelection" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextSelection ;
+    ebcov:subject xqft:PrimaryFullTextSelection ;
+    ebcov:subject xqft:WordsSelection ;
+    ebcov:subject xqft:CardinalitySelection ;
+    ebcov:subject xqft:OrSelection ;
+    ebcov:subject xqft:AndSelection ;
+    ebcov:subject xqft:MildNotSelection ;
+    ebcov:subject xqft:NotSelection ;
+    ebcov:subject xqft:OrderedSelection ;
+    ebcov:subject xqft:WindowSelection ;
+    ebcov:subject xqft:DistanceSelection ;
+    ebcov:subject xqft:ScopeSelection ;
+    ebcov:subject xqft:AnchoringSelection ;
+    ebcov:subject xqft:IgnoreOption ;
+    ebcov:subject xqft:ExtensionSelection ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextSelection; class: Classification; claim: disjoint the selection forms. Each form is a subclass of full-text selection or of primary full-text selection. Each form's match result is a separate recorded sentence."@en ;
+    rdfs:label "selection taxonomy"@en .
+
+xqft:EventB-minimal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "should" ;
+    ebcov:clauseNumber "5-conformance" ;
+    ebcov:clauseNumber "h-glossary-non-normative" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:MinimalConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#MinimalConformance; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. Minimal conformance is one constraint for every processor. It does not distinguish a before-state from an after-state. Markup has no Event-B model, and this row does not refine one."@en ;
+    rdfs:label "minimal conformance"@en .
+
+xqft:EventB-mildnot-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-1-ftmildnot-operator" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:MildNotFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#MildNotFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0001 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "mild-not feature"@en .
+
+xqft:EventB-unarynot-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-2-ftunarynot-operator" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:UnaryNotFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#UnaryNotFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0002 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "unary-not feature"@en .
+
+xqft:EventB-unit-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "id-Negation-Restriction-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:UnitFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#UnitFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0003 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "unit feature"@en .
+
+xqft:EventB-order-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-4-ftorder-operator" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:OrderFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#OrderFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0010 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "order feature"@en .
+
+xqft:EventB-scope-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "id-Order-Operator-Restriction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:ScopeFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ScopeFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0004 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "scope feature"@en .
+
+xqft:EventB-window-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-6-ftwindow-operator" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:WindowFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#WindowFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0011 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "window feature"@en .
+
+xqft:EventB-distance-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "id-Window-Operator-Restriction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:DistanceFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#DistanceFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0011 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "distance feature"@en .
+
+xqft:EventB-times-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "id-Distance-Operator-Restriction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:TimesFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#TimesFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0005 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "times feature"@en .
+
+xqft:EventB-content-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-9-ftcontent-operator" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:ContentFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ContentFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0012 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "content feature"@en .
+
+xqft:EventB-case-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-10-ftcaseoption" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:CaseFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#CaseFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0015 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "case feature"@en .
+
+xqft:EventB-stopword-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-11-ftstopwordoption" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:StopWordFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#StopWordFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0006 is a guard on tokenization, not a change of this mode."@en ;
+    rdfs:label "stop-word feature"@en .
+
+xqft:EventB-language-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-12-ftlanguageoption" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:LanguageFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#LanguageFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0013 is a guard on tokenization. FTST0009 is the separate unresolved sentence."@en ;
+    rdfs:label "language feature"@en .
+
+xqft:EventB-ignore-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "id-Single-Language-Restriction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:IgnoreFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#IgnoreFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. FTST0007 is a guard on tokenization, not a change of this mode. The ignored nodes are an XDM value and are not a carrier."@en ;
+    rdfs:label "ignore feature"@en .
+
+xqft:EventB-scoring-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-14-scoring" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:ScoringFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#ScoringFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. It is not the scoring event. The scoring algorithm stays unresolved."@en ;
+    rdfs:label "scoring feature"@en .
+
+xqft:EventB-weight-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-15-weights" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:WeightFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#WeightFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn https://hiltonroscoe.com/ns/gufo/xqft#FullTextProcessor. The mode inheres in one processor. The mandatory weight range is the weight class. The optional non-negative policy stays unresolved."@en ;
+    rdfs:label "weight feature"@en .
+
+xqft:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "w3c-recommendation-24-november-2015" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:FullTextLanguage ;
+    ebcov:subject xqft:FullTextRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#FullTextLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The recommendation and the language are present together. The language is not an evaluation. Markup has no Event-B model."@en ;
+    rdfs:label "language and recommendation"@en .
+
+xqft:EventB-prefixes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-3-a-word-about-namespaces" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqft:PredeclaredPrefix ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#PredeclaredPrefix; class: Classification; claim: the prefix binding is not a namespace node. It is present with the language. It is not a phase."@en ;
+    rdfs:label "predeclared prefixes"@en .

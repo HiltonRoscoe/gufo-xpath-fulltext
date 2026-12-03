@@ -18,6 +18,16 @@ Definitions in the Turtle are original wording. `xqft:specQuote` is declared and
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+The closure document is `ontology/language.ttl` (`https://hiltonroscoe.com/ns/gufo/xqft#language`). It imports gUFO and markup. Markup has no Event-B model. Its README on main records that the middle ontology stays unrefined, and these machines do not refine a markup class.
+
+Tokenization and full-text evaluation are events. Query-string tokenization and search-context tokenization are two developments, because they are the same event class with two after-states. Evaluation is the second event of the search development. A rejected static case disables the step. A dynamic weight, mild-not, wildcard, or host error ends evaluation in the failed phase.
+
+Scoring stays recorded. The edition leaves the algorithm implementation-dependent. Operator combination over token positions stays recorded, because CamilleToRodin rejects `variant` and does not accept that assignment. The machines do not name XDM, XPath, XQuery, or XML classes. Those values are recorded as not imported.
+
+The registries under `eventb/` import `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`. The language module does not import that vocabulary. The Rodin job discharges the proof obligations. It is not a required check. The ontology gate is unchanged.
+
 
 ```
 references/                    pinned edition (PDF files are gitignored)
@@ -34,9 +44,13 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
+eventb/query-tokenization/    query-string tokenization, Camille text
+eventb/full-text-processing/  search tokenization and evaluation, Camille text
+eventb/*-coverage.ttl         eventb-coverage rows. Not imported by the language module
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
+.github/workflows/eventb.yml  Rodin proof. Not a required check
 ```
 
 Write the clause map before adding a class. Generation declares no domain class. Do not fill the empty spine with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, record import, subclass, alignment, citation, or a shared third ontology in the module comment before the axiom. Modules of this specification import one another. Do not add classes to another specification's namespace.

@@ -1,0 +1,37 @@
+machine QueryTokenization_ready /* Superposition. queryTokensReady is true exactly in queryTokenized. A rejected static case disables tokenize. The static full-text error codes are that guard, not a second carrier. */
+
+refines QueryTokenization
+
+sees QueryTokens
+
+variables
+  phase
+  queryTokensReady
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ready queryTokensReady∈BOOL
+  @glue phase=queryTokenized⇔queryTokensReady=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_ready queryTokensReady ≔ FALSE
+  end
+
+  event tokenize
+  refines tokenize
+  any p q staticCase
+  where
+  @grd_phase phase=idle
+  @grd_p p∈Processor
+  @grd_q q∈QueryToken
+  @grd_static staticCase∈StaticCase
+  @grd_allowed staticCase=allowed
+  then
+  @act_phase phase ≔ queryTokenized
+  @act_ready queryTokensReady ≔ TRUE
+  end
+
+end

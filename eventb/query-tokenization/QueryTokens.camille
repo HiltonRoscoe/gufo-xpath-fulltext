@@ -1,0 +1,19 @@
+context QueryTokens /* Shallow carriers for query-string tokenization. Processor is xqft:FullTextProcessor. QueryToken is xqft:QueryToken. Phase and StaticCase are machine state, not gUFO classes. StaticCase is not the optional-feature modes. */
+
+sets
+  Processor
+  QueryToken
+  Phase
+  StaticCase
+
+constants
+  idle
+  queryTokenized
+  allowed
+  rejected
+
+axioms
+  @phases partition(Phase,{idle},{queryTokenized})
+  @static_cases partition(StaticCase,{allowed},{rejected})
+
+end

@@ -1,0 +1,98 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqft: <https://hiltonroscoe.com/ns/gufo/xqft#> .
+
+# Query-string tokenization. Not imported by the language module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/xqft#query-tokenization-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XPath Full Text query-tokenization Event-B coverage"@en ;
+    rdfs:comment "FT2.1, tokenization of query strings, before per-item search tokenization. The language module does not import this document."@en .
+
+xqft:EventB-query-token a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery30-FTWeight" ;
+    ebcov:status "context" ;
+    ebcov:subject xqft:QueryToken ;
+    ebcov:rodinComponent "QueryTokens.buc" ;
+    ebcov:rodinElement "QueryToken" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqft#QueryToken; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqft#Token. The set is the individuals a guard quantifies over. The subclass stays in the language module."@en ;
+    rdfs:label "query token carrier"@en .
+
+xqft:EventB-query-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "QueryTokens.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle, queryTokenized. Machine state, not a gUFO class."@en ;
+    rdfs:label "query phase"@en .
+
+xqft:EventB-query-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "QueryTokenization.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase starts idle. The variable is machine state, not the tokenization event."@en ;
+    rdfs:label "query phase variable"@en .
+
+xqft:EventB-query-tokenize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqft:QueryToken ;
+    ebcov:rodinComponent "QueryTokenization.bum" ;
+    ebcov:rodinElement "tokenize" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "q∈QueryToken" ;
+    ebcov:action "phase ≔ queryTokenized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: https://hiltonroscoe.com/ns/gufo/xqft#QueryToken; class: Transition; claim: phase=idle, then phase=queryTokenized. Clause 2.1 step FT2.1 and clause 4.3 tokenize the query strings before each search item. Which tokens are chosen is a separate unresolved sentence."@en ;
+    rdfs:label "query tokenize"@en .
+
+xqft:EventB-query-ready a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "QueryTokenization_ready.bum" ;
+    ebcov:rodinElement "queryTokensReady" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: none; class: Transition; claim: queryTokensReady is true exactly in queryTokenized. The flag is machine state, not a second token class."@en ;
+    rdfs:label "query tokens ready"@en .
+
+xqft:EventB-query-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "QueryTokenization_ready.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: none; class: Transition; claim: phase=queryTokenized exactly when queryTokensReady is TRUE. The gluing invariant links the flag to the phase."@en ;
+    rdfs:label "query gluing invariant"@en .
+
+xqft:EventB-query-tokenize-allowed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-1-processing-model" ;
+    ebcov:clauseNumber "4-3-ftcontainsexpr" ;
+    ebcov:clauseNumber "5-2-1-ftmildnot-operator" ;
+    ebcov:clauseNumber "5-2-2-ftunarynot-operator" ;
+    ebcov:clauseNumber "id-Negation-Restriction-2" ;
+    ebcov:clauseNumber "5-2-4-ftorder-operator" ;
+    ebcov:clauseNumber "id-Order-Operator-Restriction" ;
+    ebcov:clauseNumber "5-2-6-ftwindow-operator" ;
+    ebcov:clauseNumber "id-Window-Operator-Restriction" ;
+    ebcov:clauseNumber "id-Distance-Operator-Restriction" ;
+    ebcov:clauseNumber "5-2-9-ftcontent-operator" ;
+    ebcov:clauseNumber "5-2-10-ftcaseoption" ;
+    ebcov:clauseNumber "5-2-11-ftstopwordoption" ;
+    ebcov:clauseNumber "d-error-conditions" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqft:QueryToken ;
+    ebcov:rodinComponent "QueryTokenization_ready.bum" ;
+    ebcov:rodinElement "tokenize" ;
+    ebcov:refines "tokenize" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:guard "q∈QueryToken" ;
+    ebcov:guard "staticCase∈StaticCase" ;
+    ebcov:guard "staticCase=allowed" ;
+    ebcov:action "phase ≔ queryTokenized" ;
+    ebcov:action "queryTokensReady ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqft#Tokenization; carrier: https://hiltonroscoe.com/ns/gufo/xqft#QueryToken; class: Transition; claim: phase=idle and staticCase=allowed, then phase=queryTokenized. A rejected static case disables query-string tokenization. The folded full-text codes are FTST0001, FTST0002, FTST0003, FTST0004, FTST0005, FTST0006, FTST0007, FTST0008, FTST0010, FTST0011, FTST0012, FTST0013, FTST0015, FTST0018, and FTST0019. Appendix D also disables the step for the host codes XPST0003, XPTY0004, XQST0013, and XQST0079. The code classes are not the subject. FTST0009 and FTST0014 are not this guard."@en ;
+    rdfs:label "query tokenize when statically allowed"@en .
