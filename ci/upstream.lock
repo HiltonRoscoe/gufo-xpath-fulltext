@@ -7,6 +7,6 @@
 # do not match their modeled editions, so the spine does not owl:imports them.
 gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3
 gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9
-gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12
+gufo-markup=7d72220a7513d3bd2f2f5296abfe14c9473027f7
 gufo-xdm31=0347265648c9e1944aefffd180132b10e2f08540
 gufo-xquery31=a9048dba10b71353ffb11e38b3687c7a5eaa7dd3
