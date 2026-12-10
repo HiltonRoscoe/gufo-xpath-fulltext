@@ -1,0 +1,9 @@
+{
+  "title": "gufo-xpath-fulltext",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "language": "language.ttl",
+    "token-shape": "token-shape.ttl"
+  }
+}
