@@ -1,0 +1,38 @@
+machine SearchEvaluation /* Search-context tokenization then full-text evaluation. This machine starts where query-string tokenization has finished. tokenize is xqft:Tokenization. evaluate is xqft:FullTextEvaluation. Evaluation is enabled only from itemTokenized and ends matched or failed. */
+
+sees SearchTokens
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ queryTokenized
+  end
+
+  event tokenize
+  any p s t
+  where
+  @grd_phase phase=queryTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  @grd_t t∈Token
+  then
+  @act_phase phase ≔ itemTokenized
+  end
+
+  event evaluate
+  any p s
+  where
+  @grd_phase phase=itemTokenized
+  @grd_p p∈Processor
+  @grd_s s∈Selection
+  then
+  @act_phase phase:∈{matched,failed}
+  end
+
+end
